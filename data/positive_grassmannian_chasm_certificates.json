@@ -6,6 +6,12 @@
     "status": "ZERO_FLOAT_AST_CLEAN"
   },
   "exact_rho_and_scaling": {
+    "balan_wang_finite_upper_bounds": {
+      "M=3_N=5": "0.85180",
+      "M=4_N=7": "0.70497",
+      "M=5_N=9": "0.57741",
+      "M=6_N=11": "0.47062"
+    },
     "balan_wang_positive_base_bracket_8": [
       "0.80804365",
       "0.80804366"
@@ -256,6 +262,11 @@
     "exact_chasm_ratio": "3*(sqrt(5)-1)/2",
     "exact_rho_icosahedron": "phi^{-1} = (sqrt(5)-1)/2",
     "exact_rho_positive_3_6": "1/3",
+    "gr37_integer_witness_min_max_det": [
+      2400,
+      8000
+    ],
+    "gr37_integer_witness_ratio": "3/10",
     "minors": {
       "(0, 1, 2)": "-2*phi",
       "(0, 1, 3)": "-2*phi",
@@ -278,6 +289,7 @@
       "(2, 4, 5)": "-2*phi^2",
       "(3, 4, 5)": "+2*phi^2"
     },
+    "plucker_relations_verified": 30,
     "total_minors": 20
   },
   "interlacing_positive_plucker_identity": {
@@ -328,6 +340,6 @@
     "total_interlacing_identities_verified": 520,
     "total_positive_minors_verified": 574
   },
-  "master_sha256": "59f1843ac0952fc64d907f2ed5583c18bb0695b4b7790fefcb42a8dff0dfd46b",
+  "master_sha256": "8fb81ccf32341e563762fd8881c471c2a89b5fc4a0f226904bd41c97866f24e3",
   "schema": "positive-grassmannian-plucker-chasm-v1"
 }

@@ -466,6 +466,24 @@ theorem plucker_interlacing_r3_wrap (v0 v1 v2 v3 v4 v5 : Vec3 R) :
   rw [CommRingLike.mul_comm]
   exact plucker_interlacing_r3 v0 v1 v2 v3 v4 v5
 
+/-- Twisted Cyclic Shift Invariance (Lemma 2.2) for `k = 2`:
+moving `v0` to the end with sign `(-1)^{2-1} = -1` preserves the Plücker
+coordinate of every wraparound pair `{0, a}`: `det2 a (-v0) = det2 v0 a`. -/
+theorem twisted_shift_k2_wrap (v0 a : R × R) :
+    det2 a (-ᵣv0.1, -ᵣv0.2) = det2 v0 a := by
+  unfold det2
+  dsimp only
+  rw [mul_neg, mul_neg, rsub, neg_neg, CommRingLike.add_comm]
+  rw [CommRingLike.mul_comm a.2 v0.1, CommRingLike.mul_comm a.1 v0.2]
+  rfl
+
+/-- Twisted Cyclic Shift Invariance (Lemma 2.2) for `k = 3`:
+moving `v0` to the end with sign `(-1)^{3-1} = +1` preserves the Plücker
+coordinate of every wraparound triple `{0, a, b}`: `det3 a b v0 = det3 v0 a b`. -/
+theorem twisted_shift_k3_wrap (v0 a b : Vec3 R) :
+    det3 a b v0 = det3 v0 a b :=
+  det3_cycle v0 a b
+
 end RingHelpers
 
 /-! ## Section 3: Ordered-Domain Bounds for `Gr_{>0}(2,5)`, `Gr_{>0}(2,6)`, `Gr_{>0}(3,6)`, and Minimum Propagation -/
@@ -990,6 +1008,8 @@ theorem apery_and_chasm_rational_brackets :
 #print axioms plucker_interlacing_r2
 #print axioms plucker_interlacing_r3
 #print axioms plucker_interlacing_r3_wrap
+#print axioms twisted_shift_k2_wrap
+#print axioms twisted_shift_k3_wrap
 #print axioms gr25_golden_ratio_bound
 #print axioms gr26_half_bound
 #print axioms gr36_positive_one_third_bound

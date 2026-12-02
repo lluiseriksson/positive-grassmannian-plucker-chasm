@@ -238,18 +238,58 @@ def verify_icosahedron_gr36_chasm() -> dict:
         else:
             raise AssertionError(f"Unexpected icosahedron minor {d} at {triple}")
     assert small_count == 10 and large_count == 10
+    # Verify ALL 30 Grassmann-Plucker 3-term relations on V_ico in exact Z[phi]
+    raw_minors = {
+        triple: det3_zphi(cols[triple[0]], cols[triple[1]], cols[triple[2]])
+        for triple in itertools.combinations(range(6), 3)
+    }
+
+    def signed_minor(i: int, x: int, y: int) -> ZPhi:
+        arr = [i, x, y]
+        sgn = 1
+        for u in range(3):
+            for w in range(u + 1, 3):
+                if arr[u] > arr[w]:
+                    arr[u], arr[w] = arr[w], arr[u]
+                    sgn = -sgn
+        val = raw_minors[(arr[0], arr[1], arr[2])]
+        return val if sgn == 1 else -val
+
+    plucker_relations_checked = 0
+    for i in range(6):
+        rem = [x for x in range(6) if x != i]
+        for a, b, c, d in itertools.combinations(rem, 4):
+            lhs = signed_minor(i, a, c) * signed_minor(i, b, d)
+            rhs = signed_minor(i, a, b) * signed_minor(i, c, d) + signed_minor(i, a, d) * signed_minor(i, b, c)
+            assert lhs == rhs, f"Plucker relation failed for i={i}, abcd={(a,b,c,d)}"
+            plucker_relations_checked += 1
+    assert plucker_relations_checked == 30
+
+    # Certify explicit small-integer 3x7 witness M20 proving rho_R(3,7) >= 3/10 > rho_{>0}(3,7)
+    m20 = [
+        [Fraction(20), Fraction(0), Fraction(0), Fraction(-12), Fraction(6), Fraction(14), Fraction(-6)],
+        [Fraction(0), Fraction(20), Fraction(0), Fraction(6), Fraction(14), Fraction(10), Fraction(15)],
+        [Fraction(0), Fraction(0), Fraction(20), Fraction(-17), Fraction(20), Fraction(-6), Fraction(12)],
+    ]
+    dets37 = [abs(minor_of(m20, s)) for s in itertools.combinations(range(7), 3)]
+    mn37, mx37 = min(dets37), max(dets37)
+    assert mn37 == Fraction(2400) and mx37 == Fraction(8000)
+    assert mn37 / mx37 == Fraction(3, 10)
+
     # Verify exact algebraic chasm: rho_R(3,6) / rho_{>0}(3,6) = 3 * phi^{-1} = 3*(sqrt(5)-1)/2 > 1854/1000
-    # Equivalent integer check: 3*(sqrt(5)-1)/2 > 1854/1000 <=> 3000*sqrt(5) > 6708 <=> 9000000*5 > 6708^2
     assert 45_000_000 > 6708 * 6708
     assert 45_000_000 < 6709 * 6709
     return {
         "total_minors": 20,
         "count_abs_2phi": small_count,
         "count_abs_2phi_sq": large_count,
+        "plucker_relations_verified": plucker_relations_checked,
         "exact_rho_icosahedron": "phi^{-1} = (sqrt(5)-1)/2",
         "exact_rho_positive_3_6": "1/3",
         "exact_chasm_ratio": "3*(sqrt(5)-1)/2",
         "chasm_ratio_bracket": ["1854/1000", "1855/1000"],
+        "gr37_integer_witness_ratio": "3/10",
+        "gr37_integer_witness_min_max_det": [int(mn37), int(mx37)],
         "minors": minor_table,
     }
 
@@ -554,11 +594,28 @@ def verify_exact_rho_and_scaling_laws() -> dict:
     bw_base = Interval(exact_exp_neg(lam2_iv.hi).lo, exact_exp_neg(lam2_iv.lo).hi).tighten(10**14)
     assert bw_base.hi < Fraction(81, 100)  # strictly < 0.81 < 1 (unconditional exponential decay!)
 
+    # Exact outward-rounded M-th root upper bounds for Table 3: omega_M <= (rho_{>0}(M, 2M-1))^{1/M}
+    bw_finite_bounds = {}
+    for m_dim, key in [(3, "Gr(2,5)"), (4, "Gr(4,7)"), (5, "Gr(5,9)"), (6, "Gr(6,11)")]:
+        hi_q = Fraction(rho_table[key]["rho_decimal_bracket_8"][1])
+        lo_i, hi_i = 0, 100_000
+        while lo_i < hi_i:
+            mid = (lo_i + hi_i) // 2
+            if Fraction(mid, 100_000) ** m_dim >= hi_q:
+                hi_i = mid
+            else:
+                lo_i = mid + 1
+        assert Fraction(lo_i, 100_000) ** m_dim >= hi_q
+        assert Fraction(lo_i - 1, 100_000) ** m_dim < hi_q
+        whole, frac = divmod(lo_i, 100_000)
+        bw_finite_bounds[f"M={m_dim}_N={2*m_dim-1}"] = f"{whole}.{frac:05d}"
+
     return {
         "pi_bracket_10": pi_iv.to_decimal_bracket(10),
         "zeta3_bracket_8": zeta3_iv.to_decimal_bracket(8),
         "trilogarithmic_exponents": trilog_table,
         "balan_wang_positive_base_bracket_8": bw_base.to_decimal_bracket(8),
+        "balan_wang_finite_upper_bounds": bw_finite_bounds,
         "bartlett_real_base_bracket_8": bartlett_base.to_decimal_bracket(8),
         "exact_r48_bracket_8": r48.to_decimal_bracket(8),
         "exact_rho_positive_table": rho_table,
