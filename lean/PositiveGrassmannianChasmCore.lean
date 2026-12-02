@@ -762,7 +762,8 @@ theorem gr36_positive_one_third_bound {a b1 b2 c : R}
     le_of_mul_le_mul_pos_left zero_lt_four hchain
   have hfinal : 𝟘 ≤ᵣ c *ᵣ (c -ᵣ (𝟛 *ᵣ a)) := by
     have hid : c *ᵣ (c -ᵣ (𝟛 *ᵣ a)) = ((c -ᵣ a) *ᵣ (c -ᵣ a)) -ᵣ ((a *ᵣ a) +ᵣ (a *ᵣ c)) := by
-      simp only [sub_mul_sub, mul_sub, three_mul, rsub, CommRingLike.left_distrib, neg_add]
+      simp only [three_mul, rsub, right_distrib, CommRingLike.left_distrib,
+                 mul_neg, neg_mul, neg_mul_neg, neg_add]
       have p1 : a *ᵣ c = c *ᵣ a := CommRingLike.mul_comm a c
       rw [p1]
       symm
@@ -960,7 +961,7 @@ theorem beatty_gap_balance (k N i r : Nat) (hk : 0 < k) :
     rw [Nat.mul_two]
     exact Nat.add_lt_add hi_mod hr_mod
   have hcarry_lt2 : ((i * N) % k + (r * N) % k) / k < 2 :=
-    (Nat.div_lt_iff_lt_mul hk).mpr (by rw [Nat.mul_comm]; exact hlt2k)
+    (Nat.div_lt_iff_lt_mul hk).mpr (by rw [Nat.mul_comm 2 k]; exact hlt2k)
   have hcarry_le : ((i * N) % k + (r * N) % k) / k ≤ 1 := Nat.le_of_lt_succ hcarry_lt2
   rw [hdiv_sum]
   have hsub_eq :
