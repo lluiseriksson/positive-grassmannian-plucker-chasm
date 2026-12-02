@@ -481,7 +481,7 @@ moving `v0` to the end with sign `(-1)^{3-1} = +1` preserves the Plücker
 coordinate of every wraparound triple `{0, a, b}`: `det3 a b v0 = det3 v0 a b`. -/
 theorem twisted_shift_k3_wrap (v0 a b : Vec3 R) :
     det3 a b v0 = det3 v0 a b :=
-  det3_cycle v0 a b
+  (det3_cycle a b v0).symm
 
 end RingHelpers
 
