@@ -1,0 +1,7 @@
+name = "positive_grassmannian_chasm"
+version = "0.1.0"
+defaultTargets = ["PositiveGrassmannianChasmCore"]
+
+[[lean_lib]]
+name = "PositiveGrassmannianChasmCore"
+moreLeanArgs = ["-DwarningAsError=true"]

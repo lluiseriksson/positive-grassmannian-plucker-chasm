@@ -1,0 +1,45 @@
+name: Verify Lean 4.36.0 & Zero-Float Python Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lean4-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.36.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean 4.36.0 library & audit axioms
+        shell: bash
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee ../lean_build.log
+          if grep -E "sorryAx|Classical\.choice|Lean\.ofReduceBool|Lean\.trustCompiler" ../lean_build.log; then
+            echo "ERROR: Forbidden axiom detected!"
+            exit 1
+          fi
+          echo "LEAN 4.36.0 AXIOM AUDIT CLEAN!"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run AST-pure zero-float Python verifier & pytest
+        shell: bash
+        run: |
+          set -euo pipefail
+          pip install --quiet pytest
+          python scripts/verify_positive_grassmannian_chasm.py
+          pytest -v
