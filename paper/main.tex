@@ -33,13 +33,11 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Gr}{\operatorname{Gr}}
 \newcommand{\Li}{\operatorname{Li}}
-\newcommand{\vol}{\operatorname{vol}}
 \newcommand{\sgn}{\operatorname{sgn}}
-\newcommand{\diag}{\operatorname{diag}}
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\E}{\mathbb{E}}
 
-\title{\textbf{The Universal Positive-Grassmannian Pl{\"u}cker Conditioning Theorem,\\Trilogarithmic Scaling, Resolution of Balan--Wang Conjecture~20 on $\Gr_{>0}(M, 2M-1)$,\\and the Super-Exponential Real-vs-Positive Chasm}}
+\title{\textbf{The Universal Positive-Grassmannian Pl{\"u}cker Conditioning Theorem,\\Trilogarithmic Scaling, the Balan--Wang Stability Bound on $\Gr_{>0}(M, 2M-1)$,\\and the Super-Exponential Real-vs-Positive Chasm}}
 
 \author{Lluis Eriksson\\
 \small Independent Researcher, {\"O}stersund, Sweden\\
@@ -53,24 +51,24 @@
 \begin{abstract}
 For a $k$-dimensional subspace $W \in \Gr_{\R}(k, N)$ with Pl{\"u}cker coordinates $\{p_S(W)\}_{|S|=k}$, the Pl{\"u}cker conditioning ratio $\rho(W) := \min_{|S|=k}|p_S(W)| / \max_{|S|=k}|p_S(W)|$ measures how uniformly the maximal minors of a spanning $k \times N$ matrix distribute across all $\binom{N}{k}$ coordinate projections. Motivated by real error-correcting codes, Berman, Gerasimenko, and Zefirov (1987) posed the minimax problem of maximizing $\rho(W)$ on the totally positive Grassmannian $\Gr_{>0}(2, N)$, which Ogranovich (2020) solved for $k = 2$ by proving that the regular $N$-gon is optimal.
 
-We resolve this problem in full generality for \emph{all} $1 \le k \le N - 1$ via a ten-line elementary argument built on a \emph{Universal Interlacing Positive Pl{\"u}cker Identity}: for every $k$-subset $S \subset \Z/N\Z$ decomposing into $r \ge 2$ maximal contiguous cyclic arcs and its shift $S + 1$, the Grassmann--Pl{\"u}cker exchange relation carries strictly positive signs in every term, allowing $r$-term geometric-mean superadditivity and lexicographic descent on $(r, \ell_{\min})$ to prove that the cyclic-harmonic Vandermonde subspace $W_{\mathrm{harm}}^{(k, N)} \in \Gr_{>0}(k, N)$ globally dominates every cyclic-orbit geometric mean:
+We solve this minimax problem in full generality for \emph{all} $1 \le k \le N - 1$ via an elementary proof combining a \emph{Universal Interlacing Positive Pl{\"u}cker Identity} with the \emph{twisted cyclic shift} $T(v_0, \dots, v_{N-1}) = (v_1, \dots, v_{N-1}, (-1)^{k-1} v_0)$ on $\Gr_{>0}(k, N)$: for every $k$-subset $S \subset \Z/N\Z$ decomposing into $r \ge 2$ maximal contiguous cyclic arcs and its shift $S + 1$, the $(r+1)$-term Grassmann--Pl{\"u}cker exchange relation carries $+1$ signs in every term, allowing $r$-term geometric-mean superadditivity and lexicographic descent on $(r, \ell_{\min})$ to prove that the cyclic-harmonic Vandermonde subspace $W_{\mathrm{harm}}^{(k, N)} \in \Gr_{>0}(k, N)$ globally dominates every cyclic-orbit geometric mean:
 \[
   \frac{G_{[S]}(W)}{p_S^*} \;\ge\; \frac{G_{[S_{\min}]}(W)}{p_{S_{\min}}^*} \qquad \forall\, W \in \Gr_{>0}(k, N),\;\forall\, S \in \binom{[N]}{k},
 \]
-where $p_S^* := \prod_{i < j \in S}\sin(\pi(j-i)/N)$. Combining this with discrete Karamata majorization establishes the exact closed form $\rho_{>0}(k, N) = p_{S_{\min}}^* / p_{S_{\mathrm{Beatty}}}^*$ at the Beatty--Sturmian subset $S_{\mathrm{Beatty}} = \{\lfloor j N / k \rfloor\}_{j=0}^{k-1}$, and yields a universal super-exponential trilogarithmic scaling law for every fixed aspect ratio $\alpha = N / k > 1$:
+where $p_S^* := \prod_{i < j \in S}\sin(\pi(j-i)/N)$. Combining this with discrete Karamata majorization yields the exact closed form $\rho_{>0}(k, N) = p_{S_{\min}}^* / p_{S_{\mathrm{Beatty}}}^*$ at the Beatty--Sturmian subset $S_{\mathrm{Beatty}} = \{\lfloor j N / k \rfloor\}_{j=0}^{k-1}$, and establishes a universal super-exponential trilogarithmic scaling law for every fixed aspect ratio $\alpha = N / k > 1$:
 \[
   \lim_{k\to\infty}\frac{1}{k^2}\ln\rho_{>0}(k, \lfloor \alpha k \rfloor) \;=\; -\Lambda(\alpha) \;:=\; -\frac{\alpha^2}{4\pi^2}\Bigl(\zeta(3) - \operatorname{Re}\Li_3\bigl(e^{2\pi i / \alpha}\bigr)\Bigr),
 \]
 satisfying exact Hodge-duality invariance $(\alpha-1)^2\Lambda(\alpha/(\alpha-1)) = \Lambda(\alpha)$ and evaluating at $\alpha = 2$ to Ap{\'e}ry's constant $-\frac{7\zeta(3)}{4\pi^2} \approx -0.21313920$.
 
-Two striking consequences follow immediately. First, Hadamard's inequality combined with $\omega_M(A) \le (\min_{|S|=M} p_S(A))^{1/M}$ resolves \textbf{Balan--Wang Conjecture~20 unconditionally on the entire totally positive Grassmannian} $\Gr_{>0}(M, 2M-1)$: every unit-row totally positive frame satisfies $\omega_M(A) \le (\rho_{>0}(M, 2M-1))^{1/M} = \exp(-\frac{7\zeta(3)}{4\pi^2} M + O(\ln M)) \approx (0.80804\dots)^M$. Second, we uncover a dramatic \textbf{Positive-vs-Real Grassmannian Conditioning Chasm}: while $\rho_{\R}(2, N) = \rho_{>0}(2, N)$ for all $N \ge 4$, at the very first higher Grassmannian $\Gr(3, 6)$ a strict exact gap opens,
+Two consequences follow. First, Hadamard's inequality combined with $\omega_M(A) \le (\min_{|S|=M} p_S(A))^{1/M}$ proves the Balan--Wang exponential stability conjecture unconditionally on the entire $M(M-1)$-dimensional totally positive Grassmannian $\Gr_{>0}(M, 2M-1)$: every unit-row totally positive frame satisfies $\omega_M(A) \le (\rho_{>0}(M, 2M-1))^{1/M} = \exp(-\frac{7\zeta(3)}{4\pi^2} M + O(\ln M)) \approx (0.80804\dots)^M$. Second, we establish a sharp \textbf{Positive-vs-Real Grassmannian Conditioning Chasm}: while $\rho_{\R}(2, N) = \rho_{>0}(2, N)$ for all $N \ge 4$, at the very first non-dual Grassmannian $\Gr(3, 6)$ a strict exact gap opens,
 \[
   \rho_{>0}(3, 6) \;=\; \frac{1}{3} \;<\; \phi^{-1} \;=\; \frac{\sqrt{5}-1}{2} \;=\; \rho_{\R}(3, 6),
 \]
-realized on $\Gr_{\R}(3, 6)$ by the regular icosahedron frame (a non-positive oriented matroid). Asymptotically, a Bartlett chi-squared negative-moment bound proves that $\rho_{\R}(k, \lfloor \alpha k \rfloor) \ge \exp(-(\alpha\ln 2\cdot H_2(1/\alpha) + \frac{1}{2} + o(1))k)$ is merely single-exponential (giving $\rho_{\R}(M, 2M) \ge (\frac{1}{4\sqrt{e}} - o(1))^M$), whereas $\rho_{>0}(M, 2M)$ decays quadratically in the exponent—revealing a super-exponential $\exp(+\frac{7\zeta(3)}{4\pi^2} M^2 - O(M))$ orientation barrier in Pl{\"u}cker space. Core algebraic identities, zero-division ordered-domain bounds, the exact $\Z[\phi]$ icosahedral 20-minor certification, and Beatty gap balance are formally verified in standalone Lean~4.36.0 (zero \texttt{sorry}, zero \texttt{Classical.choice}) alongside an AST-pure zero-float Python verification suite.
+realized on $\Gr_{\R}(3, 6)$ by the regular icosahedron frame (a non-positive oriented matroid with all $20$ minors in $\{\pm 2\phi, \pm 2\phi^2\}$). Asymptotically, a Bartlett chi-squared negative-moment bound proves $\rho_{\R}(k, \lfloor \alpha k \rfloor) \ge \exp(-(\alpha\ln 2\cdot H_2(1/\alpha) + \frac{1}{2} + o(1))k)$ (yielding $\rho_{\R}(M, 2M) \ge (\frac{1}{4\sqrt{e}} - o(1))^M$), whence $\rho_{\R}(M, 2M) / \rho_{>0}(M, 2M) \ge \exp(+\frac{7\zeta(3)}{4\pi^2} M^2 - O(M \ln M))$ diverges super-exponentially. Sixteen standalone theorems are formally verified in Lean~4.36.0 (zero \texttt{sorry}, zero \texttt{Classical.choice}) alongside an AST-pure zero-float Python verification suite.
 \end{abstract}
 
-\noindent\textbf{Keywords:} Positive Grassmannian, Pl{\"u}cker coordinates, Ogranovich theorem, trilogarithm, Ap{\'e}ry's constant, Balan--Wang Conjecture~20, phase retrieval stability, regular icosahedron, oriented matroids, Lean~4 formalization.
+\noindent\textbf{Keywords:} Positive Grassmannian, Pl{\"u}cker coordinates, Ogranovich theorem, trilogarithm, Ap{\'e}ry's constant, Balan--Wang stability conjecture, phase retrieval stability, regular icosahedron, oriented matroids, Lean~4 formalization.
 
 \tableofcontents
 
@@ -82,69 +80,69 @@ Let $1 \le k \le N - 1$ be integers and write $[N] := \{0, 1, \dots, N-1\}$ iden
 \[
   p_S(W) \;:=\; \det(A_S), \qquad S = \{s_1 < s_2 < \dots < s_k\} \in \binom{[N]}{k},
 \]
-defined up to a single nonzero global scalar. A subspace $W$ lies in the \emph{totally positive Grassmannian} $\Gr_{>0}(k, N)$~\cite{Postnikov2006} if its Pl{\"u}cker coordinates can be scaled to be strictly positive simultaneously: $p_S(W) > 0$ for all $S \in \binom{[N]}{k}$.
+defined up to a single nonzero global scalar. A subspace $W$ lies in the \emph{totally positive Grassmannian} $\Gr_{>0}(k, N)$~\cite{Postnikov2006} if its Pl{\"u}cker coordinates can be scaled simultaneously to satisfy $p_S(W) > 0$ for all $S \in \binom{[N]}{k}$.
 
-This paper studies the \emph{Pl{\"u}cker conditioning ratio}
+This paper determines the extremal behavior of the \emph{Pl{\"u}cker conditioning ratio}
 \begin{equation}\label{eq:rho-def}
   \rho(W) \;:=\; \frac{\min_{|S|=k} |p_S(W)|}{\max_{|S|=k} |p_S(W)|} \;\in\; [0, 1],
 \end{equation}
-and its extremal suprema over the positive and full real Grassmannians:
+across both the positive and full real Grassmannians:
 \[
   \rho_{>0}(k, N) \;:=\; \sup_{W \in \Gr_{>0}(k, N)} \rho(W),
   \qquad
   \rho_{\R}(k, N) \;:=\; \sup_{W \in \Gr_{\R}(k, N)} \rho(W).
 \]
-Notice that $\rho(W)$ is invariant under $\mathrm{GL}_k(\R)$ row operations and under cyclic or arbitrary column permutations on $\Gr_{\R}(k, N)$, and satisfies exact Hodge duality $\rho_{>0}(k, N) = \rho_{>0}(N-k, N)$ and $\rho_{\R}(k, N) = \rho_{\R}(N-k, N)$ via orthogonal complementation $W \mapsto W^{\perp}$ (which preserves $|p_S|$ up to replacing $S$ by $[N]\setminus S$ and preserves total positivity via alternating column sign flips).
+Notice that $\rho(W)$ is invariant under $\mathrm{GL}_k(\R)$ row operations, invariant under cyclic shifts on $\Gr_{>0}(k, N)$ (via the twisted cyclic shift of Lemma~\ref{lem:twisted-shift}), invariant under arbitrary column permutations and column sign flips on $\Gr_{\R}(k, N)$, and satisfies exact Hodge duality $\rho_{>0}(k, N) = \rho_{>0}(N-k, N)$ and $\rho_{\R}(k, N) = \rho_{\R}(N-k, N)$ via orthogonal complementation $W \mapsto W^{\perp}$ (which maps $|p_S|$ to $|p_{[N]\setminus S}|$ up to a single global factor and preserves total positivity via alternating column signs).
 
 \subsection{Origins and Prior Art}
 
-The extremal problem of minimizing $E(W) = \rho(W)^{-1}$ arose in two seemingly unrelated fields:
+The extremal problem of minimizing $E(W) = \rho(W)^{-1}$ connects two distinct research threads:
 \begin{enumerate}[label=(\roman*)]
-  \item \textbf{Real error-correcting codes and positive Grassmannians.} Berman, Gerasimenko, and Zefirov~\cite{BermanGerasimenkoZefirov1987} posed the minimax problem of minimizing $E(W) = \max_{i<j}\Delta_{ij}/\min_{i<j}\Delta_{ij}$ over $\Gr_{>0}(2, N)$ in the study of error-resilient real-valued projection codes. In 2020, Ogranovich~\cite{Ogranovich2020} solved the $k = 2$ case for all $N \ge 4$, proving that the regular $N$-gon matrix $C = (\cos(j\pi/N), \sin(j\pi/N))_{j=0}^{N-1}$ uniquely minimizes $E$ up to symmetry and torus scaling, yielding $\rho_{>0}(2, N) = \sin(\pi/N)/\sin(\lfloor N/2 \rfloor \pi/N)$. The higher-dimensional Grassmannians $\Gr_{>0}(k, N)$ for $k \ge 3$ remained open.
-  \item \textbf{Phase retrieval stability and Balan--Wang Conjecture~20.} In real phase retrieval~\cite{BalanWang2015,BandeiraCahillMixonNelson2014,ConcaEdidinHeringVinzant2015}, a frame $A \in \R^{N \times M}$ ($N = 2M - 1$ being the minimal generic threshold for injectivity) has quantitative stability governed by the minimal $M$-subset singular value
+  \item \textbf{Real error-correcting codes and positive Grassmannians.} Berman, Gerasimenko, and Zefirov~\cite{BermanGerasimenkoZefirov1987} posed the minimax problem of minimizing $E(W) = \max_{i<j}\Delta_{ij}/\min_{i<j}\Delta_{ij}$ over $\Gr_{>0}(2, N)$ for error-resilient real projection codes. Ogranovich~\cite{Ogranovich2020} solved the $k = 2$ case for all $N \ge 4$, proving that the regular $N$-gon matrix $C = (\cos(j\pi/N), \sin(j\pi/N))_{j=0}^{N-1}$ minimizes $E(W)$, yielding $\rho_{>0}(2, N) = \sin(\pi/N)/\sin(\lfloor N/2 \rfloor \pi/N)$. To the best of our knowledge, the higher-rank Grassmannians $\Gr_{>0}(k, N)$ for $k \ge 3$ and the systematic comparison between $\rho_{>0}(k, N)$ and $\rho_{\R}(k, N)$ remained open.
+  \item \textbf{Phase retrieval stability and the Balan--Wang conjecture.} In real phase retrieval~\cite{BalanWang2015,BandeiraCahillMixonNelson2014,ConcaEdidinHeringVinzant2015}, a frame $A \in \R^{N \times M}$ at the minimal generic injectivity threshold $N = 2M - 1$ has bi-Lipschitz stability controlled by the minimal $M$-subset singular value
   \begin{equation}\label{eq:omega-def}
     \omega_M(A) \;:=\; \min_{\substack{S \subset [N] \\ |S| = M}} \sigma_{\min}(A_S),
   \end{equation}
-  where $A_S \in \R^{M \times M}$ denotes the submatrix of rows indexed by $S$. Balan and Wang~\cite{BalanWang2015} (see also Conjecture~20 in the 2026 open-problem compilation~\cite{Randomstrasse2026}) conjectured that for unit-row frames $a_1, \dots, a_{2M-1} \in S^{M-1}$, $\sup_A \omega_M(A)$ decays exponentially in $M$: $\omega_M(A) \le C \beta^M$ for universal constants $C > 0$ and $\beta \in (0, 1)$. Despite intensive work on random and structured frames, proving exponential decay uniformly over a rich, nonlinear, $M(M-1)$-dimensional family of frames has remained elusive.
+  where $A_S \in \R^{M \times M}$ denotes the submatrix of rows indexed by $S$. Balan and Wang~\cite{BalanWang2015} (see also~\cite{BandeiraCahillMixonNelson2014}) investigated the asymptotic decay of $\sup_A \omega_M(A)$ over unit-row frames $a_0, \dots, a_{2M-2} \in S^{M-1}$, conjecturing universal exponential decay $\omega_M(A) \le C \beta^M$ for constants $C > 0$ and $\beta \in (0, 1)$. Proving uniform exponential decay over a rich, nonlinear, high-dimensional family of real frames—and identifying where determinant-ratio methods succeed versus fail—has remained open.
 \end{enumerate}
 
 \subsection{Summary of Main Results}
 
-We forge a direct bridge between total positivity, polylogarithmic asymptotics, phase retrieval stability, and oriented matroid geometry through five main theorems:
+We establish five main theorems:
 
 \begin{enumerate}[label=\textbf{Theorem~\arabic*.}, leftmargin=*, itemsep=4pt]
-  \item \textbf{Universal Interlacing Positive Pl{\"u}cker Identity (Theorem~\ref{thm:interlacing-plucker}).} Over any commutative ring $R$, for every $(k-r)$-subset $I \subset [N]$ ($r \ge 2$) and every strictly interlacing $2r$-tuple $x_1 < y_1 < \dots < x_r < y_r$ (or wraparound $y_1 < x_1 < \dots < y_r < x_r$) disjoint from $I$, the $(r+1)$-term Grassmann--Pl{\"u}cker exchange relation on $p_{I\cup X} p_{I\cup Y}$ carries strictly positive ($+1$) signs in all $r$ terms on the right-hand side.
+  \item \textbf{Universal Interlacing Positive Pl{\"u}cker Identity and Twisted Cyclic Shift (Theorem~\ref{thm:interlacing-plucker} and Lemma~\ref{lem:twisted-shift}).} Over any commutative ring $R$, for every $(k-r)$-subset $I \subset [N]$ ($r \ge 2$) and every strictly interlacing $2r$-tuple $x_1 < y_1 < \dots < x_r < y_r$ (or $y_1 < x_1 < \dots < y_r < x_r$) disjoint from $I$, every term on the right-hand side of the $(r+1)$-term Grassmann--Pl{\"u}cker exchange relation on $p_{I\cup X} p_{I\cup Y}$ carries sign $+1$. Pairing this identity with the twisted cyclic shift $T(v_0, \dots, v_{N-1}) = (v_1, \dots, v_{N-1}, (-1)^{k-1} v_0)$ transfers the all-positive exchange relation uniformly across every cyclic shift $S + t$ ($t \in \Z/N\Z$).
 
   \item \textbf{Universal Positive-Grassmannian Pl{\"u}cker Conditioning Theorem (Theorem~\ref{thm:universal-positive}).} For \emph{all} $1 \le k \le N - 1$, every $W \in \Gr_{>0}(k, N)$, and every $S \in \binom{[N]}{k}$, the cyclic-orbit geometric means $G_{[S]}(W) := (\prod_{t=0}^{N-1} p_{S+t}(W))^{1/N}$ satisfy
   \[
     \frac{G_{[S]}(W)}{p_S^*} \;\ge\; \frac{G_{[S_{\min}]}(W)}{p_{S_{\min}}^*},
     \qquad p_S^* := \prod_{\substack{i < j \\ i, j \in S}} \sin\!\left(\frac{\pi(j-i)}{N}\right),
   \]
-  where $S_{\min} = \{0, 1, \dots, k-1\}$. The proof takes ten elementary lines: Theorem~\ref{thm:interlacing-plucker} applied to $S$ and $S+1$, combined with $r$-term geometric-mean superadditivity and lexicographic descent on $(r(S), \ell_{\min}(S))$ (arc count and shortest arc length). In particular, $W_{\mathrm{harm}}^{(k, N)} \in \Gr_{>0}(k, N)$ globally maximizes $\rho$ on $\Gr_{>0}(k, N)$ for every $(k, N)$, generalizing Ogranovich~\cite{Ogranovich2020} from $k = 2$ to all $1 \le k \le N - 1$.
+  where $S_{\min} = \{0, 1, \dots, k-1\}$. Thus the cyclic-harmonic Vandermonde subspace $W_{\mathrm{harm}}^{(k, N)} \in \Gr_{>0}(k, N)$ globally maximizes $\rho$ on $\Gr_{>0}(k, N)$ for every $(k, N)$, extending Ogranovich~\cite{Ogranovich2020} from $k = 2$ to all $1 \le k \le N - 1$.
 
-  \item \textbf{Beatty--Sturmian Closed Form and Trilogarithmic Scaling Law (Theorems~\ref{thm:beatty} and~\ref{thm:trilog}).} Discrete Karamata majorization proves that $p_S^*$ is uniquely maximized (up to cyclic shift) at the Beatty--Sturmian subset $S_{\mathrm{Beatty}} = \{\lfloor j N / k \rfloor : 0 \le j < k\}$, yielding an explicit closed form for $\rho_{>0}(k, N)$ for all $(k, N)$ and the exact super-exponential scaling law for every aspect ratio $\alpha = N/k > 1$:
+  \item \textbf{Beatty--Sturmian Closed Form and Trilogarithmic Scaling Law (Theorems~\ref{thm:beatty} and~\ref{thm:trilog}).} Discrete Karamata majorization proves that $p_S^*$ is maximized at the Beatty--Sturmian subset $S_{\mathrm{Beatty}} = \{\lfloor j N / k \rfloor : 0 \le j < k\}$, yielding an explicit closed form for $\rho_{>0}(k, N)$ for all $(k, N)$ and the super-exponential scaling law for every fixed aspect ratio $\alpha = N/k > 1$:
   \begin{align*}
     \lim_{k\to\infty}\frac{1}{k^2}\ln\rho_{>0}(k, \lfloor \alpha k \rfloor)
     &\;=\; -\Lambda(\alpha) \;:=\; -\frac{\alpha^2}{4\pi^2}\Bigl(\zeta(3) - \operatorname{Re}\Li_3\bigl(e^{2\pi i / \alpha}\bigr)\Bigr) \\
     &\;=\; -\frac{\alpha^2}{2\pi^2}\sum_{n=1}^{\infty}\frac{\sin^2(\pi n/\alpha)}{n^3},
   \end{align*}
-  with explicit $O(k \ln k)$ error control, exact Hodge-duality invariance $(\alpha-1)^2\Lambda(\alpha/(\alpha-1)) = \Lambda(\alpha)$, and exact Ap{\'e}ry special values $\Lambda(2) = \frac{7\zeta(3)}{4\pi^2}$, $\Lambda(3) = \frac{13\zeta(3)}{4\pi^2}$, $\Lambda(4) = \frac{35\zeta(3)}{8\pi^2}$, and $\Lambda(6) = \frac{6\zeta(3)}{\pi^2}$.
+  with explicit $O_{\alpha}(k \ln k)$ error control, exact Hodge-duality invariance $(\alpha-1)^2\Lambda(\alpha/(\alpha-1)) = \Lambda(\alpha)$, and exact Ap{\'e}ry special values $\Lambda(2) = \frac{7\zeta(3)}{4\pi^2}$, $\Lambda(3) = \frac{13\zeta(3)}{4\pi^2}$, $\Lambda(4) = \frac{35\zeta(3)}{8\pi^2}$, and $\Lambda(6) = \frac{6\zeta(3)}{\pi^2}$.
 
-  \item \textbf{Unconditional Resolution of Balan--Wang Conjecture~20 on $\Gr_{>0}(M, 2M-1)$ (Theorem~\ref{thm:balan-wang}).} For every $M \ge 2$ and every unit-row (or $\max_j \|a_j\|_2 \le 1$) totally positive frame $A \in \Gr_{>0}(M, 2M-1)$,
+  \item \textbf{Balan--Wang Exponential Stability Bound on $\Gr_{>0}(M, 2M-1)$ (Theorem~\ref{thm:balan-wang}).} For every $M \ge 2$ and every unit-row (or $\max_j \|a_j\|_2 \le 1$) totally positive frame $A \in \Gr_{>0}(M, 2M-1)$,
   \[
     \omega_M(A) \;\le\; \bigl(\rho_{>0}(M, 2M-1)\bigr)^{1/M} \;=\; \exp\!\left(-\frac{7\zeta(3)}{4\pi^2}\,M + O(\ln M)\right) \;\approx\; (0.80804\dots + o(1))^M,
   \]
-  with an explicit non-asymptotic bound valid for all $M \ge 2$, and the analogous exponential decay $\omega_M(A) \le \exp(-\Lambda(\alpha) M + O(\ln M))$ at every fixed oversampling ratio $\alpha > 1$.
+  confirming the Balan--Wang exponential stability bound unconditionally across the $M(M-1)$-dimensional totally positive cell $\Gr_{>0}(M, 2M-1)$, and more generally $\omega_M(A) \le \exp(-\Lambda(\alpha) M + O_{\alpha}(\ln M))$ on $\Gr_{>0}(M, \lfloor \alpha M \rfloor)$ for every $\alpha > 1$.
 
-  \item \textbf{The Positive-vs-Real Grassmannian Conditioning Chasm (Theorem~\ref{thm:chasm}).} While $\rho_{\R}(2, N) = \rho_{>0}(2, N)$ for all $N \ge 4$ (and $\rho_{\R}(N-2, N) = \rho_{>0}(N-2, N)$ by Hodge duality), the very first non-dual Grassmannian $\Gr(3, 6)$ exhibits an exact chasm:
+  \item \textbf{The Positive-vs-Real Grassmannian Conditioning Chasm (Theorem~\ref{thm:chasm}).} While $\rho_{\R}(2, N) = \rho_{>0}(2, N)$ for all $N \ge 4$ (and $\rho_{\R}(N-2, N) = \rho_{>0}(N-2, N)$ by Hodge duality), the minimal non-dual Grassmannian $\Gr(3, 6)$ exhibits an exact separation:
   \[
     \rho_{>0}(3, 6) \;=\; \frac{1}{3} \;<\; \phi^{-1} \;=\; \frac{\sqrt{5}-1}{2} \;=\; \rho_{\R}(3, 6),
   \]
-  where the real optimum is achieved by the $6$-vector regular icosahedron equiangular tight frame~\cite{StrohmerHeath2003} (whose $20$ maximal minors take only the values $\pm 2\phi$ and $\pm 2\phi^2$ in $\Z[\phi]$) and bounded above by one-index contraction to $\Gr_{\R}(2, 5)$. Asymptotically, a Bartlett chi-squared negative-moment bound proves that $\liminf_{k\to\infty} \frac{1}{k}\ln \rho_{\R}(k, \lfloor \alpha k \rfloor) \ge -\alpha\ln 2\cdot H_2(1/\alpha) - \frac{1}{2}$ (yielding $\rho_{\R}(M, 2M) \ge (\frac{1}{4\sqrt{e}} - o(1))^M \approx (0.15163\dots)^M$). Thus total positivity imposes a \emph{super-exponential} $\exp(+\Lambda(\alpha) k^2 - O_{\alpha}(k))$ conditioning penalty relative to non-positive oriented matroids.
+  attained on $\Gr_{\R}(3, 6)$ by the $6$-vector regular icosahedron equiangular tight frame~\cite{StrohmerHeath2003} (whose $20$ maximal minors take only the values $\pm 2\phi$ and $\pm 2\phi^2$ in $\Z[\phi]$) and bounded above by one-index contraction to $\Gr_{\R}(2, 5)$. Asymptotically, a Bartlett chi-squared negative-moment bound proves $\liminf_{k\to\infty} \frac{1}{k}\ln \rho_{\R}(k, \lfloor \alpha k \rfloor) \ge -\alpha\ln 2\cdot H_2(1/\alpha) - \frac{1}{2}$ (yielding $\rho_{\R}(M, 2M) \ge (\frac{1}{4\sqrt{e}} - o(1))^M \approx (0.15163\dots)^M$). Comparing this probabilistic lower bound with the exact positive value shows that $\rho_{\R}(k, \lfloor \alpha k \rfloor) / \rho_{>0}(k, \lfloor \alpha k \rfloor) \ge \exp(+\Lambda(\alpha) k^2 - O_{\alpha}(k \ln k))$ diverges super-exponentially.
 \end{enumerate}
 
 % ============================================================================
-\section{The Universal Interlacing Positive Pl{\"u}cker Identity}\label{sec:interlacing}
+\section{Interlacing Positive Pl{\"u}cker Identity and Twisted Cyclic Shift}\label{sec:interlacing}
 % ============================================================================
 
 For any $k$-subset $T \subset [N]$ written in strictly increasing order $t_1 < t_2 < \dots < t_k$, let $p_T(A) := \det(v_{t_1}, \dots, v_{t_k})$ denote the maximal minor of a $k \times N$ matrix $A = (v_0, \dots, v_{N-1})$ over a commutative ring $R$.
@@ -156,47 +154,75 @@ Let $R$ be any commutative ring, $A = (v_0, \dots, v_{N-1}) \in R^{k \times N}$,
   \qquad\text{or}\qquad
   y_1 < x_1 < y_2 < x_2 < \dots < y_r < x_r.
 \end{equation}
-Then every term of the $(r+1)$-term Grassmann--Pl{\"u}cker exchange relation swapping $x_1$ into $Y$ carries a $+1$ sign:
+Then every term of the $(r+1)$-term Grassmann--Pl{\"u}cker exchange relation swapping $x_1 = \min X$ into $Y$ carries a $+1$ sign:
 \begin{equation}\label{eq:interlacing-plucker}
   p_{I \cup X}(A)\, p_{I \cup Y}(A) \;=\; \sum_{j=1}^{r} p_{I \cup ((X \setminus \{x_1\}) \cup \{y_j\})}(A)\, p_{I \cup ((Y \setminus \{y_j\}) \cup \{x_1\})}(A).
 \end{equation}
 \end{theorem}
 
 \begin{proof}
-Write $I = \{i_1 < \dots < i_{k-r}\}$. For any ordered sequence of indices $u_1, \dots, u_k \in [N]$, denote the ordered determinant by $D(u_1, \dots, u_k) := \det(v_{u_1}, \dots, v_{u_k})$. For any subset $Z = \{z_1 < \dots < z_r\} \subset [N] \setminus I$, define the merge-inversion count
+Write $I = \{i_1 < \dots < i_{k-r}\}$. For any ordered sequence $u_1, \dots, u_k \in [N]$, write $D(u_1, \dots, u_k) := \det(v_{u_1}, \dots, v_{u_k})$. For any $Z = \{z_1 < \dots < z_r\} \subset [N] \setminus I$, define the merge-inversion count $\operatorname{inv}(I, Z) := |\{(a, b) \in I \times Z : a > b\}|$, so that
 \[
-  \operatorname{inv}(I, Z) \;:=\; \bigl|\{(a, b) \in I \times Z : a > b\}\bigr|,
-\]
-so that sorting the concatenated tuple $(I, Z)$ into strictly increasing order gives
-\begin{equation}\label{eq:merge-sign}
   D(I, z_1, \dots, z_r) \;=\; (-1)^{\operatorname{inv}(I, Z)}\, p_{I \cup Z}(A).
-\end{equation}
-Recall the classical $(r+1)$-term Grassmann--Pl{\"u}cker identity (equivalently, Laplace/Cramer expansion of $v_{x_1}$ in the column space after contracting by $I$, proved by alternating multilinear vanishing of a $(k+1)$-form on $R^k$):
+\]
+By the standard $(r+1)$-term Grassmann--Pl{\"u}cker relation (vanishing of an alternating $(k+1)$-form on $R^k$ applied to $v_{x_1}, v_{y_1}, \dots, v_{y_r}$ after contracting $I$),
 \begin{equation}\label{eq:raw-gp}
   D(I, x_1, x_2, \dots, x_r)\, D(I, y_1, \dots, y_r)
   \;=\; \sum_{j=1}^{r} (-1)^{j-1}\, D(I, y_j, x_2, \dots, x_r)\, D(I, x_1, y_1, \dots, \widehat{y_j}, \dots, y_r).
 \end{equation}
-For each $j \in \{1, \dots, r\}$, set $X_j := (X \setminus \{x_1\}) \cup \{y_j\}$ and $Y_j := (Y \setminus \{y_j\}) \cup \{x_1\}$. We compute the sign converting both factors on the right-hand side of~\eqref{eq:raw-gp} into canonically sorted Pl{\"u}cker coordinates $p_{I \cup X_j} p_{I \cup Y_j}$:
+Set $X_j := (X \setminus \{x_1\}) \cup \{y_j\}$ and $Y_j := (Y \setminus \{y_j\}) \cup \{x_1\}$.
 
-\emph{Step 1: Exact $I$-inversion cancellation.} Observe that as multisets, $X \sqcup Y = X_j \sqcup Y_j$ (only $x_1$ and $y_j$ swap sets). Therefore
+\emph{Step 1: Exact $I$-inversion cancellation.} As multisets, $X_j \sqcup Y_j = X \sqcup Y$ for every $j$. Therefore
 \[
   \operatorname{inv}(I, X_j) + \operatorname{inv}(I, Y_j)
   \;=\; \sum_{z \in X_j \sqcup Y_j} |\{a \in I : a > z\}|
-  \;=\; \sum_{z \in X \sqcup Y} |\{a \in I : a > z\}|
-  \;=\; \operatorname{inv}(I, X) + \operatorname{inv}(I, Y).
+  \;=\; \operatorname{inv}(I, X) + \operatorname{inv}(I, Y),
 \]
-Consequently, $(-1)^{\operatorname{inv}(I, X) + \operatorname{inv}(I, Y)} = (-1)^{\operatorname{inv}(I, X_j) + \operatorname{inv}(I, Y_j)}$ for every $j = 1, \dots, r$: the $I$-merge signs on the left- and right-hand sides of~\eqref{eq:raw-gp} cancel identically!
+so $(-1)^{\operatorname{inv}(I, X) + \operatorname{inv}(I, Y)} = (-1)^{\operatorname{inv}(I, X_j) + \operatorname{inv}(I, Y_j)}$ cancels identically on both sides of~\eqref{eq:raw-gp}.
 
-\emph{Step 2: Internal sorting sign.} Let $\tau_j$ be the number of transpositions needed to sort $(y_j, x_2, \dots, x_r)$ into increasing order, and $\sigma_j$ the number needed to sort $(x_1, y_1, \dots, \widehat{y_j}, \dots, y_r)$ into increasing order.
+\emph{Step 2: Internal sorting sign.} Let $\tau_j$ be the number of transpositions sorting $(y_j, x_2, \dots, x_r)$ into increasing order, and $\sigma_j$ the number sorting $(x_1, y_1, \dots, \widehat{y_j}, \dots, y_r)$.
 \begin{itemize}[leftmargin=1.5em]
-  \item \textbf{Case A ($x_1 < y_1 < x_2 < y_2 < \dots < x_r < y_r$):} Since $x_2 < \dots < x_j < y_j < x_{j+1} < \dots < x_r$, moving $y_j$ to its sorted slot passes exactly $\{x_2, \dots, x_j\}$, so $\tau_j = j - 1$. Meanwhile $x_1 < y_1 < \dots < y_r$, so $(x_1, y_1, \dots, \widehat{y_j}, \dots, y_r)$ is already strictly increasing and $\sigma_j = 0$. Hence $(-1)^{j-1}(-1)^{\tau_j + \sigma_j} = (-1)^{2(j-1)} = +1$.
-  \item \textbf{Case B ($y_1 < x_1 < y_2 < x_2 < \dots < y_r < x_r$):} For $j = 1$, $y_1 < x_2$ gives $\tau_1 = 0$ and $x_1 < y_2$ gives $\sigma_1 = 0$, so $(-1)^0(-1)^0 = +1$. For $j \ge 2$, $y_j$ satisfies $x_2 < \dots < x_{j-1} < y_j < x_j$, so $\tau_j = j - 2$, while $x_1$ satisfies $y_1 < x_1 < y_2$, so moving $x_1$ past $y_1$ gives $\sigma_j = 1$. Hence $\tau_j + \sigma_j = j - 1$, and $(-1)^{j-1}(-1)^{\tau_j + \sigma_j} = (-1)^{2(j-1)} = +1$.
+  \item \textbf{Case A ($x_1 < y_1 < x_2 < y_2 < \dots < x_r < y_r$):} Since $x_2 < \dots < x_j < y_j < x_{j+1}$, $\tau_j = j - 1$, while $x_1 < y_1$ gives $\sigma_j = 0$. Hence $(-1)^{j-1}(-1)^{\tau_j + \sigma_j} = (-1)^{2(j-1)} = +1$.
+  \item \textbf{Case B ($y_1 < x_1 < y_2 < x_2 < \dots < y_r < x_r$):} For $j = 1$, $y_1 < x_2$ and $x_1 < y_2$ give $\tau_1 = \sigma_1 = 0$, so $(-1)^0 = +1$. For $j \ge 2$, $x_2 < \dots < x_{j-1} < y_j < x_j$ gives $\tau_j = j - 2$, while $y_1 < x_1 < y_2$ gives $\sigma_j = 1$. Hence $\tau_j + \sigma_j = j - 1$ and $(-1)^{j-1}(-1)^{\tau_j + \sigma_j} = +1$.
 \end{itemize}
-In both cases every term carries sign $+1$, proving~\eqref{eq:interlacing-plucker}.
+Every term on the right-hand side carries sign $+1$, proving~\eqref{eq:interlacing-plucker}.
 \end{proof}
 
-\begin{remark}[Cyclic Shift Interlacing]\label{rem:cyclic-shift}
-Whenever $S \in \binom{[N]}{k}$ decomposes into $r \ge 2$ maximal contiguous cyclic arcs $A_1, \dots, A_r \subset \Z/N\Z$ (separated by $r$ nonempty gaps), let $S + 1 := \{s + 1 \bmod N : s \in S\}$. Then $I := S \cap (S + 1)$ has size $k - r$, $X := S \setminus (S + 1)$ consists of the $r$ left endpoints of $A_1, \dots, A_r$, and $Y := (S + 1) \setminus S$ consists of the $r$ elements immediately following the right endpoints of $A_1, \dots, A_r$. Thus $X$ and $Y$ strictly interlace on $[N]$ in either Case~A (if $N-1 \notin S$ or $0 \in S$) or Case~B (if $N-1 \in S$ and $0 \notin S$, so $0 \in Y$). Theorem~\ref{thm:interlacing-plucker} therefore applies to \emph{every} cyclic shift $S + t$ ($t = 0, \dots, N-1$) simultaneously!
+To transfer Theorem~\ref{thm:interlacing-plucker} across \emph{all} cyclic shifts $S + t$ without ever requiring $x_1 + t \bmod N$ to be the linear minimum of $X + t$, we use Postnikov's twisted cyclic shift operator~\cite{Postnikov2006}:
+
+\begin{lemma}[Twisted Cyclic Shift Invariance]\label{lem:twisted-shift}
+Let $R$ be a commutative ring and $A = (v_0, v_1, \dots, v_{N-1}) \in R^{k \times N}$. Define the \emph{twisted cyclic shift}
+\[
+  T(A) \;:=\; \bigl(v_1, v_2, \dots, v_{N-1}, (-1)^{k-1} v_0\bigr) \;\in\; R^{k \times N}.
+\]
+Then for every $k$-subset $U \in \binom{[N]}{k}$ and every integer $t \ge 0$,
+\begin{equation}\label{eq:twisted-shift-inv}
+  p_U\bigl(T^t(A)\bigr) \;=\; p_{U + t}(A),
+\end{equation}
+where $U + t := \{(u + t) \bmod N : u \in U\}$. In particular, $T$ maps $\Gr_{>0}(k, N)$ bijectively onto itself.
+\end{lemma}
+
+\begin{proof}
+It suffices to check $t = 1$, since~\eqref{eq:twisted-shift-inv} then follows by induction on $t$. Write $U = \{u_1 < \dots < u_k\} \subset [N]$.
+\begin{itemize}[leftmargin=1.5em]
+  \item If $u_k < N - 1$, then $U + 1 = \{u_1 + 1 < \dots < u_k + 1\}$, and columns $u_1, \dots, u_k$ of $T(A)$ are precisely $v_{u_1 + 1}, \dots, v_{u_k + 1}$ in the same order, so $p_U(T(A)) = p_{U + 1}(A)$.
+  \item If $u_k = N - 1$, then $U + 1 = \{0 < u_1 + 1 < \dots < u_{k-1} + 1\}$, while columns $u_1, \dots, u_{k-1}, N - 1$ of $T(A)$ are $(v_{u_1+1}, \dots, v_{u_{k-1}+1}, (-1)^{k-1} v_0)$. Moving the last column $(-1)^{k-1} v_0$ left across $k - 1$ columns multiplies the determinant by $(-1)^{k-1}$, giving
+  \[
+    p_U(T(A)) \;=\; (-1)^{k-1} \cdot (-1)^{k-1} \det(v_0, v_{u_1+1}, \dots, v_{u_{k-1}+1}) \;=\; p_{U + 1}(A). \qedhere
+  \]
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Cyclic Shift Interlacing and Arbitrary-Shift Positivity]\label{rem:cyclic-shift}
+Suppose $S \in \binom{[N]}{k}$ decomposes into $r \ge 2$ maximal contiguous cyclic arcs $A_1, \dots, A_r \subset \Z/N\Z$. Let $I := S \cap (S + 1)$ (size $k - r$), $X := S \setminus (S + 1)$ (the $r$ left endpoints of $A_1, \dots, A_r$), and $Y := (S + 1) \setminus S$ (the $r$ elements immediately following the right endpoints of $A_1, \dots, A_r$). In linear order on $\{0, \dots, N-1\}$, $X$ and $Y$ strictly interlace in Case~A ($x_1 < y_1 < \dots < x_r < y_r$) if and only if $N - 1 \notin S$, and in Case~B ($y_1 < x_1 < \dots < y_r < x_r$) if and only if $N - 1 \in S$. (Indeed, if $N - 1 \in S$, the arc containing $N - 1$ either ends at $N - 1$ giving $0 \in Y$ before all elements of $X$, or wraps past $0$ so its right-plus-one endpoint $y_1 \in Y$ precedes the next arc's left endpoint $x_1 \in X$.)
+
+Moreover, if we first rotate $S$ cyclically so that a chosen arc $A_1$ begins at $x_1 = 0 \in S$ (which forces $N - 1 \notin S$ by maximality of $A_1$), then $x_1 = 0 = \min X$ lies in Case~A. Applying Theorem~\ref{thm:interlacing-plucker} to the twisted-shifted matrix $T^t(A)$ and invoking Lemma~\ref{lem:twisted-shift} immediately yields, for \emph{every} shift $t \in \{0, \dots, N-1\}$,
+\begin{equation}\label{eq:shifted-positive-plucker}
+  p_{S+t}(A)\, p_{S+t+1}(A)
+  \;=\; p_S\bigl(T^t(A)\bigr)\, p_{S+1}\bigl(T^t(A)\bigr)
+  \;=\; \sum_{j=1}^{r} p_{T_j + t}(A)\, p_{U_j + t}(A),
+\end{equation}
+where $T_j := (S \setminus \{0\}) \cup \{y_j\}$ and $U_j := ((S+1) \setminus \{y_j\}) \cup \{0\}$.
 \end{remark}
 
 % ============================================================================
@@ -207,7 +233,7 @@ For any $W \in \Gr_{>0}(k, N)$ and any $k$-subset $S \in \binom{[N]}{k}$, define
 \begin{equation}\label{eq:orbit-gm}
   G_{[S]}(W) \;:=\; \left(\prod_{t=0}^{N-1} p_{S+t}(W)\right)^{1/N} \;>\; 0,
 \end{equation}
-where $S + t := \{s + t \bmod N : s \in S\}$ and $[S]$ denotes the $\Z/N\Z$-orbit of $S$. Note that $G_{[S]}(W)$ is completely invariant under the positive torus $(\R_{>0})^N$ acting by column rescaling $v_j \mapsto d_j v_j$ (up to the single global factor $(\prod_{j=0}^{N-1} d_j)^{k/N}$, which cancels in all ratios $G_{[S]}/G_{[T]}$).
+where $[S]$ denotes the $\Z/N\Z$-orbit of $S$. Notice that $G_{[S]}(W)$ is invariant under the positive torus $(\R_{>0})^N$ acting by column rescaling $v_j \mapsto d_j v_j$ up to the single global factor $(\prod_{j=0}^{N-1} d_j)^{k/N}$, which cancels in every ratio $G_{[S]}/G_{[T]}$.
 
 \begin{lemma}[$r$-Term Geometric-Mean Superadditivity]\label{lem:gm-superadd}
 For any positive real numbers $C_{j, t} > 0$ ($1 \le j \le r$, $0 \le t \le N - 1$),
@@ -225,7 +251,7 @@ Set $S_t := \sum_{j=1}^r C_{j, t} > 0$ and $q_{j, t} := C_{j, t} / S_t > 0$, so 
   \;=\; \frac{1}{N} \sum_{t=0}^{N-1} \sum_{j=1}^{r} q_{j, t}
   \;=\; 1,
 \]
-with equality iff $q_{j, 0} = q_{j, 1} = \dots = q_{j, N-1}$ for every $j$. Multiplying both sides by $(\prod_{t=0}^{N-1} S_t)^{1/N}$ gives~\eqref{eq:gm-superadd}.
+with equality iff $q_{j, 0} = \dots = q_{j, N-1}$ for every $j$. Multiplying by $(\prod_{t=0}^{N-1} S_t)^{1/N}$ gives~\eqref{eq:gm-superadd}.
 \end{proof}
 
 \begin{lemma}[Cyclic-Harmonic Vandermonde Subspace $W_{\mathrm{harm}}^{(k, N)} \in \Gr_{>0}(k, N)$]\label{lem:wharm}
@@ -234,24 +260,22 @@ For all $1 \le k \le N - 1$, set $\theta_j := \frac{2\pi j}{N}$ ($j = 0, \dots, 
   \item For odd $k = 2m + 1$: rows $1, \cos(\theta_j), \sin(\theta_j), \dots, \cos(m\theta_j), \sin(m\theta_j)$.
   \item For even $k = 2m$: half-integer harmonic rows $\cos((r-\frac{1}{2})\theta_j), \sin((r-\frac{1}{2})\theta_j)$ for $r = 1, \dots, m$.
 \end{itemize}
-After multiplying the first row by $\pm 1$ if necessary so that $\det(W_{\mathrm{harm}}^{(k, N)})_{S_{\min}} > 0$, every maximal minor satisfies
+After multiplying row~$1$ by $\pm 1$ if necessary so that $\det(W_{\mathrm{harm}}^{(k, N)})_{S_{\min}} > 0$, every maximal minor satisfies
 \begin{equation}\label{eq:wharm-det}
   p_S\bigl(W_{\mathrm{harm}}^{(k, N)}\bigr) \;=\; 2^{\binom{k}{2} - \lfloor k/2 \rfloor}\, p_S^* \;>\; 0,
   \qquad p_S^* \;:=\; \prod_{\substack{i < j \\ i, j \in S}} \sin\!\left(\frac{\pi(j - i)}{N}\right).
 \end{equation}
-In particular, $W_{\mathrm{harm}}^{(k, N)} \in \Gr_{>0}(k, N)$ and its Pl{\"u}cker coordinates are cyclically invariant: $p_{S+1}(W_{\mathrm{harm}}^{(k, N)}) = p_S(W_{\mathrm{harm}}^{(k, N)})$.
+In particular, $W_{\mathrm{harm}}^{(k, N)} \in \Gr_{>0}(k, N)$, and its Pl{\"u}cker coordinates are cyclically invariant: $p_{S+1}(W_{\mathrm{harm}}^{(k, N)}) = p_S(W_{\mathrm{harm}}^{(k, N)})$.
 \end{lemma}
 
 \begin{proof}
-Let $z_j := e^{i\theta_j} = e^{2\pi i j / N}$ and $w_j := e^{i\theta_j / 2} = e^{\pi i j / N}$. By Euler's formula, the rows of $W_{\mathrm{harm}}^{(k, N)}$ are obtained from the complex Vandermonde matrix $V_S = (z_s^{a})_{a, s \in S}$ with consecutive exponents $a \in \{-\frac{k-1}{2}, -\frac{k-1}{2}+1, \dots, \frac{k-1}{2}\}$ via $\lfloor k/2 \rfloor$ independent $2\times 2$ row-pair transformations $\bigl(\begin{smallmatrix} 1/2 & 1/2 \\ -i/2 & i/2 \end{smallmatrix}\bigr)$ of determinant $i/2$. Hence, up to a single global phase $\epsilon_k \in \{\pm 1, \pm i\}$ independent of $S$,
+Let $z_j := e^{i\theta_j} = e^{2\pi i j / N}$. By Euler's formula, the rows of $W_{\mathrm{harm}}^{(k, N)}$ are obtained from the complex Vandermonde matrix $(z_s^{a})$ with consecutive exponents $a \in \{-\frac{k-1}{2}, -\frac{k-1}{2}+1, \dots, \frac{k-1}{2}\}$ via $\lfloor k/2 \rfloor$ independent $2\times 2$ row-pair transformations $\bigl(\begin{smallmatrix} 1/2 & 1/2 \\ -i/2 & i/2 \end{smallmatrix}\bigr)$ of determinant $i/2$. Hence, up to a single global phase $\epsilon_k \in \{\pm 1, \pm i\}$ independent of $S$,
 \[
   \det\bigl(W_{\mathrm{harm}}^{(k, N)}\bigr)_S
   \;=\; \epsilon_k\, 2^{-\lfloor k/2 \rfloor} \prod_{s \in S} z_s^{-(k-1)/2} \prod_{\substack{u < v \\ u, v \in S}} (z_v - z_u).
 \]
-Since $z_v - z_u = e^{i(\theta_v + \theta_u)/2}\cdot 2i\sin\!\left(\frac{\theta_v - \theta_u}{2}\right)$ and $\prod_{u<v \in S} e^{i(\theta_v+\theta_u)/2} = \prod_{s \in S} e^{i(k-1)\theta_s/2} = \prod_{s \in S} z_s^{(k-1)/2}$, all phase factors involving $S$ cancel identically! Because $\sin(\pi(v-u)/N) > 0$ for all $0 \le u < v \le N - 1$, every minor has the same sign and equals $2^{\binom{k}{2} - \lfloor k/2 \rfloor} p_S^*$ once row~1 is oriented positively. Cyclic invariance $p_{S+1}^* = p_S^*$ follows from $\sin(\pi(N - d)/N) = \sin(\pi d/N)$.
+Since $z_v - z_u = e^{i(\theta_v + \theta_u)/2}\cdot 2i\sin\!\left(\frac{\theta_v - \theta_u}{2}\right)$ and $\prod_{u<v \in S} e^{i(\theta_v+\theta_u)/2} = \prod_{s \in S} z_s^{(k-1)/2}$, all $S$-dependent phase factors cancel identically. Because $\sin(\pi(v-u)/N) > 0$ for $0 \le u < v \le N - 1$, orienting row~$1$ positively yields~\eqref{eq:wharm-det}. For cyclic invariance, observe that under $j \mapsto j + 1$, the columns $v_j$ satisfy $v_{j+1} = R_k v_j$ for an orthogonal rotation $R_k \in \mathrm{SO}(k)$ (with $v_{N} = (-1)^{k-1} v_0$: periodic for odd $k$ and anti-periodic for even $k$), so $T(W_{\mathrm{harm}}^{(k, N)}) = R_k W_{\mathrm{harm}}^{(k, N)}$. Since $\det R_k = 1$, Lemma~\ref{lem:twisted-shift} gives $p_{S+1}(W_{\mathrm{harm}}^{(k, N)}) = p_S(T(W_{\mathrm{harm}}^{(k, N)})) = p_S(W_{\mathrm{harm}}^{(k, N)})$ (also evident directly from $\sin(\pi(N-d)/N) = \sin(\pi d/N)$).
 \end{proof}
-
-We now prove our main structural theorem in ten elementary lines.
 
 \begin{theorem}[Universal Positive-Grassmannian Pl{\"u}cker Conditioning Theorem]\label{thm:universal-positive}
 For all integers $1 \le k \le N - 1$, every $W \in \Gr_{>0}(k, N)$, and every $k$-subset $S \in \binom{[N]}{k}$,
@@ -266,23 +290,23 @@ attained at the cyclic-harmonic Vandermonde subspace $W_{\mathrm{harm}}^{(k, N)}
 \end{theorem}
 
 \begin{proof}
-Fix $W \in \Gr_{>0}(k, N)$ and define the strictly positive orbit ratio
+Fix $W \in \Gr_{>0}(k, N)$ represented by a $k \times N$ matrix $A$ with all maximal minors positive, and define the orbit ratios
 \[
   r_{[S]} \;:=\; \frac{G_{[S]}(W) / p_S^*}{G_{[S_{\min}]}(W) / p_{S_{\min}}^*} \;>\; 0,
 \]
 so $r_{[S_{\min}]} = 1$. Let $m := \min_{[S]} r_{[S]} > 0$ and $\mathcal{M} := \{[S] : r_{[S]} = m\}$. We prove $[S_{\min}] \in \mathcal{M}$, which implies $m = 1$ and hence~\eqref{eq:universal-orbit-dom}.
 
-Suppose for contradiction that $[S_{\min}] \notin \mathcal{M}$. Then every $[S] \in \mathcal{M}$ decomposes into $r(S) \ge 2$ maximal contiguous cyclic arcs in $\Z/N\Z$. Choose $[S] \in \mathcal{M}$ minimizing the lexicographic pair $(r(S), \ell_{\min}(S))$, where $r := r(S) \ge 2$ is the number of maximal arcs $A_1, \dots, A_r$ and $\ell_{\min}(S) := \min_{1 \le q \le r} |A_q| \ge 1$ is the shortest arc length. By cyclic symmetry, label the arcs in cyclic order so that $|A_1| = \ell_{\min}(S)$, with $x_q := \min A_q$ (left endpoint) and $y_q := \max A_q + 1 \pmod N$ (first gap element after $A_q$).
+Suppose for contradiction that $[S_{\min}] \notin \mathcal{M}$. Then every $[S] \in \mathcal{M}$ decomposes into $r(S) \ge 2$ maximal contiguous cyclic arcs in $\Z/N\Z$. Choose $[S] \in \mathcal{M}$ minimizing the lexicographic pair $(r(S), \ell_{\min}(S))$, where $r := r(S) \ge 2$ is the number of maximal arcs and $\ell_{\min}(S) \ge 1$ is the length of a shortest arc. Choose the representative $S \in [S]$ rotated so that a shortest maximal arc $A_1$ begins at $0$, i.e., $A_1 = \{0, 1, \dots, \ell_{\min}(S) - 1\}$. Because $A_1$ is a maximal cyclic arc, $N - 1 \notin S$; hence $A_1, A_2, \dots, A_r$ all lie strictly inside $\{0, \dots, N-2\}$ without wraparound, with left endpoints $0 = x_1 < x_2 < \dots < x_r$ and right-plus-one gap endpoints $y_1 < y_2 < \dots < y_r \le N - 1$ satisfying $0 = x_1 < y_1 < x_2 < y_2 < \dots < x_r < y_r$ (Case~A of Theorem~\ref{thm:interlacing-plucker}).
 
-By Theorem~\ref{thm:interlacing-plucker} and Remark~\ref{rem:cyclic-shift}, for every cyclic shift $t \in \{0, \dots, N-1\}$,
+By~\eqref{eq:shifted-positive-plucker} (combining Theorem~\ref{thm:interlacing-plucker} and Lemma~\ref{lem:twisted-shift}), for every $t \in \{0, \dots, N-1\}$,
 \[
-  p_{S+t}(W)\, p_{S+t+1}(W) \;=\; \sum_{j=1}^{r} p_{T_j + t}(W)\, p_{U_j + t}(W),
+  p_{S+t}(A)\, p_{S+t+1}(A) \;=\; \sum_{j=1}^{r} p_{T_j + t}(A)\, p_{U_j + t}(A),
 \]
-where $T_j := (S \setminus \{x_1\}) \cup \{y_j\}$ and $U_j := ((S+1) \setminus \{y_j\}) \cup \{x_1\}$ are $k$-subsets. Taking the geometric mean over $t = 0, \dots, N-1$ via Lemma~\ref{lem:gm-superadd} yields
+where $T_j := (S \setminus \{0\}) \cup \{y_j\}$ and $U_j := ((S+1) \setminus \{y_j\}) \cup \{0\}$. Taking the geometric mean over $t = 0, \dots, N-1$ via Lemma~\ref{lem:gm-superadd} yields
 \[
   G_{[S]}(W)^2 \;\ge\; \sum_{j=1}^{r} G_{[T_j]}(W)\, G_{[U_j]}(W).
 \]
-By Lemma~\ref{lem:wharm}, $W_{\mathrm{harm}}^{(k, N)}$ has cyclically invariant Pl{\"u}cker coordinates proportional to $p^*$, so exact equality holds for $p^*$:
+By Lemma~\ref{lem:wharm}, $W_{\mathrm{harm}}^{(k, N)}$ has cyclically invariant Pl{\"u}cker coordinates proportional to $p^*$, so equality holds in~\eqref{eq:shifted-positive-plucker} for $p^*$:
 \[
   (p_S^*)^2 \;=\; \sum_{j=1}^{r} p_{T_j}^*\, p_{U_j}^*.
 \]
@@ -292,38 +316,40 @@ Dividing the inequality by $(p_S^*)^2 (G_{[S_{\min}]}(W) / p_{S_{\min}}^*)^2$ wi
 \]
 Hence equality holds in every summand, forcing $[T_j] \in \mathcal{M}$ and $[U_j] \in \mathcal{M}$ for all $j = 1, \dots, r$.
 
-Since $r \ge 2$, consider $T_2 = (S \setminus \{x_1\}) \cup \{y_2\} \in \mathcal{M}$:
+Since $r \ge 2$, consider $T_2 = (S \setminus \{0\}) \cup \{y_2\} \in \mathcal{M}$:
 \begin{itemize}[leftmargin=1.5em]
-  \item \emph{Subcase 1 ($|A_1| = 1$).} Removing $x_1$ eliminates arc $A_1$ completely, while adjoining $y_2$ extends $A_2$ by one element (either keeping $A_2$ separate from $A_3$ or merging them). Thus $r(T_2) \le r - 1 < r$, contradicting the minimality of $r$.
-  \item \emph{Subcase 2 ($|A_1| \ge 2$).} Removing $x_1$ shrinks $A_1$ to $A_1' := A_1 \setminus \{x_1\}$ of length $|A_1| - 1 = \ell_{\min}(S) - 1 \ge 1$. The two cyclic neighbors of $A_1'$ in $\Z/N\Z$ are $x_1$ and $y_1$. Neither can equal $y_2$: $x_1 \in S$ whereas $y_2 \notin S$, and $y_1 \ne y_2$ because the $r$ gap elements $y_1, \dots, y_r$ are distinct. Thus $y_2$ is not adjacent to $A_1'$, so $A_1'$ remains a maximal arc of $T_2$ of length $\ell_{\min}(S) - 1$. Meanwhile adjoining $y_2$ to $A_2$ either leaves $r(T_2) = r$ (with $\ell_{\min}(T_2) \le |A_1'| < \ell_{\min}(S)$) or merges $A_2$ with $A_3$ when $r \ge 3$ (giving $r(T_2) = r - 1 < r$). Both cases contradict the lexicographic minimality of $(r(S), \ell_{\min}(S))$.
+  \item \emph{Subcase 1 ($|A_1| = 1$).} Removing $0$ eliminates $A_1$ completely, while adjoining $y_2$ extends $A_2$ by one element (either keeping $A_2$ separate or merging it with $A_3$ when $r \ge 3$). Thus $r(T_2) \le r - 1 < r$, contradicting the minimality of $r$.
+  \item \emph{Subcase 2 ($|A_1| \ge 2$).} Removing $0$ shrinks $A_1$ to $A_1' := \{1, \dots, \ell_{\min}(S) - 1\}$ of length $\ell_{\min}(S) - 1 \ge 1$. The two cyclic neighbors of $A_1'$ in $\Z/N\Z$ are $0$ and $y_1 = \ell_{\min}(S)$. Neither equals $y_2$: $0 = x_1 < y_1 < x_2 < y_2 \le N - 1$. Thus $y_2$ is not adjacent to $A_1'$, so $A_1'$ remains a maximal arc of $T_2$ of length $\ell_{\min}(S) - 1$. Adjoining $y_2$ to $A_2$ either leaves $r(T_2) = r$ (with $\ell_{\min}(T_2) \le |A_1'| < \ell_{\min}(S)$) or merges $A_2$ with $A_3$ when $r \ge 3$ (giving $r(T_2) = r - 1 < r$). Both contradict the lexicographic minimality of $(r(S), \ell_{\min}(S))$.
 \end{itemize}
-Therefore $[S_{\min}] \in \mathcal{M}$, proving~\eqref{eq:universal-orbit-dom}. Finally, for any $W \in \Gr_{>0}(k, N)$ and any $S \in \binom{[N]}{k}$,
+Therefore $[S_{\min}] \in \mathcal{M}$, proving~\eqref{eq:universal-orbit-dom}.
+
+To deduce~\eqref{eq:universal-rho}, note first that for every $W \in \Gr_{>0}(k, N)$ and every $S \in \binom{[N]}{k}$,
 \[
-  \rho(W) \;=\; \frac{\min_{|T|=k} p_T(W)}{\max_{|T|=k} p_T(W)} \;\le\; \frac{G_{[S_{\min}]}(W)}{G_{[S]}(W)} \;\le\; \frac{p_{S_{\min}}^*}{p_S^*}.
+  \rho(W) \;=\; \frac{\min_{|T|=k} p_T(W)}{\max_{|T|=k} p_T(W)} \;\le\; \frac{G_{[S_{\min}]}(W)}{G_{[S]}(W)} \;\le\; \frac{p_{S_{\min}}^*}{p_S^*},
 \]
-Minimizing the right-hand side over $S$ gives $\rho(W) \le p_{S_{\min}}^* / \max_S p_S^*$, with equality attained at $W_{\mathrm{harm}}^{(k, N)}$ because $p_T^*$ is minimized on $[S_{\min}]$ (by~\eqref{eq:universal-orbit-dom} or directly by concavity of $\ln\sin(\pi x/N)$).
+so $\rho(W) \le p_{S_{\min}}^* / \max_S p_S^*$. Finally, we verify that $\min_{|T|=k} p_T^* = p_{S_{\min}}^*$, so that $W_{\mathrm{harm}}^{(k, N)}$ achieves equality: for any $k$-subset $T \subset \Z/N\Z$, write $\ln p_T^* = \frac{1}{2}\sum_{r=1}^{k-1}\sum_{i=0}^{k-1} f(d_{i, r}(T))$ as in~\eqref{eq:log-pstar-decomp} below, where $f(x) := \ln\sin(\pi x/N)$ is strictly concave on $(0, N)$. For each $r \in \{1, \dots, k-1\}$, every $r$-step cyclic chord $d_{i, r}(T)$ satisfies the box constraint $r \le d_{i, r}(T) \le N - k + r$ (as $T$ contains at least $r - 1$ elements strictly inside the forward arc and $k - r - 1$ elements strictly inside the complementary arc) with fixed sum $\sum_{i=0}^{k-1} d_{i, r}(T) = r N$. The contiguous arc $S_{\min} = \{0, \dots, k-1\}$ realizes the unique box-extreme vector $(r, \dots, r, N-k+r, \dots, N-k+r)$ (with $k-r$ entries equal to $r$ and $r$ entries equal to $N - k + r$), which majorizes every other feasible vector in $[r, N-k+r]^k \cap \{\sum = r N\}$. By Karamata's inequality~\cite{HardyLittlewoodPolya1934}, $p_T^* \ge p_{S_{\min}}^*$ for all $T$ (with strict inequality whenever $T \notin [S_{\min}]$). Hence $\rho(W_{\mathrm{harm}}^{(k, N)}) = p_{S_{\min}}^* / \max_S p_S^*$.
 \end{proof}
 
-\begin{remark}[Torus-Orbit Attainment and Non-Strict Uniqueness when $\gcd(k, N) > 1$]\label{rem:torus-uniqueness}
-Theorem~\ref{thm:universal-positive} proves that $\rho(W)$ attains $\rho_{>0}(k, N)$ at $W_{\mathrm{harm}}^{(k, N)}$. We emphasize that the maximizer is \emph{not} isolated up to global scaling whenever $\gcd(k, N) > 1$ or interior orbits lie strictly between $p_{S_{\min}}^*$ and $\max_S p_S^*$: for example, at $(k, N) = (2, 6)$, rescaling even columns of $W_{\mathrm{harm}}^{(2, 6)}$ by $\sqrt{t}$ and odd columns by $1/\sqrt{t}$ leaves $p_{j, j+1} = 1$ and $p_{j, j+3} = 2$ unchanged while perturbing $p_{j, j+2} \in \{\sqrt{3} t, \sqrt{3}/t\}$, so every $t \in [\sqrt{3}/2, 2/\sqrt{3}]$ inside the $(\R_{>0})^6$-torus orbit of $W_{\mathrm{harm}}^{(2, 6)}$ also attains $\rho(W) = 1/2$.
+\begin{remark}[Non-Isolated Maximizers on the Positive Torus Orbit]\label{rem:torus-uniqueness}
+While Theorem~\ref{thm:universal-positive} proves that $W_{\mathrm{harm}}^{(k, N)}$ achieves $\rho_{>0}(k, N)$, the maximizer need not be isolated up to global scaling. For instance, at $(k, N) = (2, 6)$, rescaling the even columns of $W_{\mathrm{harm}}^{(2, 6)}$ by $\sqrt{t}$ and the odd columns by $1/\sqrt{t}$ leaves all adjacent minors $p_{j, j+1} = 1$ and all antipodal minors $p_{j, j+3} = 2$ unchanged while perturbing the intermediate minors to $p_{j, j+2} \in \{\sqrt{3} t, \sqrt{3}/t\}$. Consequently, every $t \in [\sqrt{3}/2, 2/\sqrt{3}]$ along this one-parameter subgroup of the $(\R_{>0})^6$-torus orbit of $W_{\mathrm{harm}}^{(2, 6)}$ attains the exact optimum $\rho(W) = 1/2$.
 \end{remark}
 
 % ============================================================================
 \section{Beatty--Sturmian Maximizer and Trilogarithmic Scaling Law}\label{sec:trilog}
 % ============================================================================
 
-We now evaluate $\max_{|S|=k} p_S^*$ in exact closed form for all $(k, N)$ and derive the exact super-exponential asymptotics.
+We now evaluate $\max_{|S|=k} p_S^*$ in exact closed form for all $(k, N)$ and derive the super-exponential asymptotics.
 
 \begin{theorem}[Beatty--Sturmian Exact Maximizer]\label{thm:beatty}
-For all integers $1 \le k \le N - 1$, $p_S^*$ is uniquely maximized (up to cyclic shift) over $S \in \binom{[N]}{k}$ at the Beatty--Sturmian subset
+For all integers $1 \le k \le N - 1$, the Beatty--Sturmian subset
 \[
-  S_{\mathrm{Beatty}} \;:=\; \left\{\left\lfloor \frac{j N}{k} \right\rfloor : j = 0, 1, \dots, k - 1\right\}.
+  S_{\mathrm{Beatty}} \;:=\; \left\{\left\lfloor \frac{j N}{k} \right\rfloor : j = 0, 1, \dots, k - 1\right\}
 \]
-Hence
+maximizes $p_S^*$ over $S \in \binom{[N]}{k}$ (uniquely up to cyclic shift). Hence
 \begin{equation}\label{eq:exact-closed-form}
   \rho_{>0}(k, N) \;=\; \frac{\prod_{d=1}^{k-1} \sin\!\left(\frac{\pi d}{N}\right)^{k - d}}{\prod_{0 \le i < j < k} \sin\!\left(\frac{\pi(\lfloor j N / k \rfloor - \lfloor i N / k \rfloor)}{N}\right)}.
 \end{equation}
-In particular, whenever $k \mid N$ with $N = m k$ ($m \ge 2$), the denominator evaluates via the cyclotomic Vandermonde identity $\prod_{0 \le i < j < k} 2\sin(\pi(j-i)/k) = k^{k/2}$ to
+In particular, whenever $k \mid N$ with $N = m k$ ($m \ge 2$), the cyclotomic Vandermonde identity $\prod_{0 \le i < j < k} 2\sin(\pi(j-i)/k) = k^{k/2}$ simplifies~\eqref{eq:exact-closed-form} to
 \begin{equation}\label{eq:divisible-closed-form}
   \rho_{>0}(k, m k) \;=\; \frac{2^{\binom{k}{2}}}{k^{k/2}} \prod_{d=1}^{k-1} \sin\!\left(\frac{\pi d}{m k}\right)^{k - d}.
 \end{equation}
@@ -339,20 +365,20 @@ Every unordered pair $\{s_a, s_b\} \subset S$ appears twice among $(d_{i, r}(S))
   \ln p_S^* \;=\; \frac{1}{2} \sum_{r=1}^{k-1} \sum_{i=0}^{k-1} f\bigl(d_{i, r}(S)\bigr),
   \qquad f(x) \;:=\; \ln\sin\!\left(\frac{\pi x}{N}\right).
 \end{equation}
-For each fixed $r \in \{1, \dots, k-1\}$, the $k$ positive integers $(d_{i, r}(S))_{i=0}^{k-1}$ have constant sum $\sum_{i=0}^{k-1} d_{i, r}(S) = r N$. Because $f''(x) = -(\pi/N)^2 \csc^2(\pi x/N) < 0$ on $(0, N)$, $f$ is \emph{strictly concave}. By discrete Karamata majorization~\cite{HardyLittlewoodPolya1934}, the sum $\sum_{i=0}^{k-1} f(d_{i, r})$ over integers summing to $r N$ is uniquely maximized (up to permutation) when every $d_{i, r} \in \{\lfloor r N / k \rfloor, \lceil r N / k \rceil\}$.
+For each fixed $r \in \{1, \dots, k-1\}$, the $k$ positive integers $(d_{i, r}(S))_{i=0}^{k-1}$ have constant sum $r N$. Because $f''(x) = -(\pi/N)^2 \csc^2(\pi x/N) < 0$ on $(0, N)$, $f$ is strictly concave. By discrete Karamata majorization~\cite{HardyLittlewoodPolya1934}, $\sum_{i=0}^{k-1} f(d_{i, r})$ is maximized over integer vectors summing to $r N$ if and only if every $d_{i, r} \in \{\lfloor r N / k \rfloor, \lceil r N / k \rceil\}$.
 
-For the Beatty subset $S_{\mathrm{Beatty}}$, extending $s_j := \lfloor j N / k \rfloor$ to all $j \in \N$ satisfies $s_{j+k} = s_j + N$, so for every $i \in \{0, \dots, k-1\}$ and $r \in \{1, \dots, k-1\}$,
+For $S_{\mathrm{Beatty}}$, extending $s_j := \lfloor j N / k \rfloor$ to all $j \in \N$ satisfies $s_{j+k} = s_j + N$, so for every $i \in \{0, \dots, k-1\}$ and $r \in \{1, \dots, k-1\}$,
 \[
   d_{i, r}(S_{\mathrm{Beatty}}) \;=\; \left\lfloor \frac{(i + r) N}{k} \right\rfloor - \left\lfloor \frac{i N}{k} \right\rfloor
   \;=\; \left\lfloor \frac{r N}{k} \right\rfloor + \left\lfloor \frac{(i N \bmod k) + (r N \bmod k)}{k} \right\rfloor
   \;\in\; \left\{\left\lfloor \frac{r N}{k} \right\rfloor, \left\lfloor \frac{r N}{k} \right\rfloor + 1\right\},
 \]
-which achieves the global Karamata maximum \emph{simultaneously for every $r = 1, \dots, k - 1$}. (And if $k \mid r N$, then $r N \bmod k = 0$, so $d_{i, r} = r N / k$ identically.) Conversely, any subset achieving $d_{i, r} \in \{\lfloor r N / k \rfloor, \lceil r N / k \rceil\}$ for all $r$ is a balanced circular Sturmian word of density $k/N$, which is unique up to cyclic shift.
+which achieves the Karamata maximum \emph{simultaneously for every $r = 1, \dots, k - 1$}, proving~\eqref{eq:exact-closed-form}. (Moreover, any $S$ achieving $d_{i, r}(S) \in \{\lfloor r N / k \rfloor, \lceil r N / k \rceil\}$ for all $r$ has balanced indicator word in $\Z/N\Z$ of density $k/N$, which is unique up to cyclic shift by the characterization of periodic balanced/Christoffel words~\cite[Chapter~2]{Lothaire2002}; this uniqueness is not needed for~\eqref{eq:exact-closed-form}--\eqref{eq:divisible-closed-form}.)
 
-When $N = m k$, $S_{\mathrm{Beatty}} = \{0, m, 2m, \dots, (k-1)m\}$, so $p_{S_{\mathrm{Beatty}}}^* = \prod_{0 \le i < j < k}\sin(\pi(j-i)/k) = 2^{-\binom{k}{2}} \prod_{0 \le i < j < k} |e^{2\pi i j/k} - e^{2\pi i i/k}| = 2^{-\binom{k}{2}} |\det(\omega^{ab})_{0\le a,b < k}| = 2^{-\binom{k}{2}} k^{k/2}$ (since the $k \times k$ DFT matrix $\frac{1}{\sqrt{k}}(\omega^{ab})$ is unitary). Substituting into~\eqref{eq:exact-closed-form} yields~\eqref{eq:divisible-closed-form}.
+When $N = m k$, $S_{\mathrm{Beatty}} = \{0, m, 2m, \dots, (k-1)m\}$, so $p_{S_{\mathrm{Beatty}}}^* = 2^{-\binom{k}{2}} \prod_{0 \le i < j < k} |e^{2\pi i j/k} - e^{2\pi i i/k}| = 2^{-\binom{k}{2}} |\det(\omega^{ab})_{0\le a,b < k}| = 2^{-\binom{k}{2}} k^{k/2}$ (since $k^{-1/2}(\omega^{ab})$ is unitary), yielding~\eqref{eq:divisible-closed-form}.
 \end{proof}
 
-Exact special evaluations from~\eqref{eq:divisible-closed-form} include:
+Exact special evaluations follow directly from~\eqref{eq:exact-closed-form} (at $(2, 5)$) and~\eqref{eq:divisible-closed-form} (at $(2, 6), (3, 6), (4, 8)$):
 \[
   \rho_{>0}(2, 5) = \phi^{-1}, \quad
   \rho_{>0}(2, 6) = \frac{1}{2}, \quad
@@ -361,11 +387,11 @@ Exact special evaluations from~\eqref{eq:divisible-closed-form} include:
 \]
 
 \begin{theorem}[Trilogarithmic Super-Exponential Scaling Law]\label{thm:trilog}
-For every fixed aspect ratio $\alpha > 1$ and $N_k := \lfloor \alpha k \rfloor$ (or any sequence $N_k = \alpha k + O(1)$ with $N_k > k$),
+For every fixed aspect ratio $\alpha > 1$ and any sequence of integers $N_k > k$ with $|N_k - \alpha k| \le C_0$ (in particular $N_k = \lfloor \alpha k \rfloor$ or $N_k = 2k - 1$),
 \begin{equation}\label{eq:trilog-law}
-  \ln \rho_{>0}(k, N_k) \;=\; -\Lambda(\alpha)\, k^2 + O_{\alpha}(k \ln k) \qquad (k \to \infty),
+  \ln \rho_{>0}(k, N_k) \;=\; -\Lambda(\alpha)\, k^2 + O_{\alpha, C_0}(k \ln k) \qquad (k \to \infty),
 \end{equation}
-where the universal positive scaling exponent $\Lambda(\alpha)$ is given by
+where the positive scaling exponent $\Lambda(\alpha)$ is given by
 \begin{equation}\label{eq:lambda-alpha}
   \begin{aligned}
     \Lambda(\alpha)
@@ -386,33 +412,40 @@ Moreover, $\Lambda$ satisfies exact Hodge-duality invariance $(\alpha - 1)^2 \La
 \begin{proof}
 Write $\rho_{>0}(k, N) = \bigl(\prod_{d=1}^{k-1}(2\sin(\pi d/N))^{k-d}\bigr) / \bigl(\prod_{0 \le i < j < k} 2\sin(\pi(s_j - s_i)/N)\bigr)$ where $s_j = \lfloor j N / k \rfloor$.
 
-\emph{Step 1: Denominator bound is $O(k \ln k)$.} Compare $s_j - s_i$ with $(j - i)N/k$: for every $0 \le i < j < k$, Theorem~\ref{thm:beatty} gives $|(s_j - s_i)/N - (j-i)/k| \le 1/N$. Since $s_j - s_i \ge 1$ and $N - (s_j - s_i) \ge 1$, the elementary bound $|\ln\sin(\pi u) - \ln\sin(\pi v)| \le \pi|u - v|\max(\csc(\pi u), \csc(\pi v))$ summed over all $r = j - i \in \{1, \dots, k-1\}$ gives
+\emph{Step 1: Denominator bound is $O_{\alpha}(k \ln k)$.} Using the cyclic-chord decomposition~\eqref{eq:log-pstar-decomp} for $S_{\mathrm{Beatty}}$, the symmetry $d_{i, k-r}(S_{\mathrm{Beatty}}) = N - d_{i+r \bmod k, r}(S_{\mathrm{Beatty}})$ and $\sin(\pi(N-x)/N) = \sin(\pi x/N)$ yield
+\[
+  \ln\Bigl(2^{\binom{k}{2}} p_{S_{\mathrm{Beatty}}}^*\Bigr)
+  \;=\; \frac{1}{2}\sum_{r=1}^{k-1}\sum_{i=0}^{k-1}\ln\!\left(2\sin\!\left(\frac{\pi d_{i, r}}{N}\right)\right).
+\]
+By Theorem~\ref{thm:beatty}, $d_{i, r} \in \{\lfloor r N / k \rfloor, \lceil r N / k \rceil\}$, so $u_{i, r} := d_{i, r}/N$ and $v_r := r/k$ satisfy $|u_{i, r} - v_r| \le 1/N$. For $1 \le r \le \lfloor k/2 \rfloor$ and $k$ large enough that $N \ge k + 1$, both $u_{i, r}$ and $v_r$ lie in $[r/(2k), 1 - r/(2k)]$ (since $d_{i, r} \ge \lfloor r N/k \rfloor \ge r$ and $N - d_{i, r} \ge k - r \ge r$). On $[t, 1 - t]$ ($t \in (0, 1/2]$), $|\frac{d}{dx}\ln\sin(\pi x)| = \pi|\cot(\pi x)| \le 1/t$. Applying the mean-value theorem to each pair $(u_{i, r}, v_r)$ and using $r \leftrightarrow k - r$ symmetry gives
 \begin{align*}
   \left|\sum_{0 \le i < j < k} \ln\!\left(2\sin\!\left(\frac{\pi(s_j - s_i)}{N}\right)\right)
        - \sum_{0 \le i < j < k} \ln\!\left(2\sin\!\left(\frac{\pi(j - i)}{k}\right)\right)\right|
-  &\;\le\; C_1 k \sum_{r=1}^{\lfloor k/2 \rfloor} \frac{1}{N} \cdot \frac{k}{r} \\
-  &\;=\; O_{\alpha}(k \ln k).
+  &\;\le\; \sum_{r=1}^{\lfloor k/2 \rfloor} \sum_{i=0}^{k-1} \frac{1}{N}\cdot \frac{2k}{r} \\
+  &\;\le\; \frac{2k^2}{N}(1 + \ln k) \;=\; O_{\alpha}(k \ln k).
 \end{align*}
-Meanwhile the second sum is the exact cyclotomic Vandermonde $\ln(k^{k/2}) = \frac{1}{2} k \ln k = O(k \ln k)$! Thus the entire denominator contributes $O_{\alpha}(k \ln k)$ to $\ln \rho_{>0}(k, N_k)$.
+Since the second sum is the exact cyclotomic Vandermonde $\ln(k^{k/2}) = \frac{1}{2} k \ln k$, the entire denominator contributes $O_{\alpha}(k \ln k)$ to $\ln \rho_{>0}(k, N_k)$.
 
-\emph{Step 2: Numerator Riemann-sum approximation with rigorous singularity control.} Let $g(x) := (1 - x)\ln(2\sin(\pi x/\alpha))$ on $(0, 1]$, which has an integrable logarithmic singularity at $x = 0^+$ (and also at $x = 1^-$ only if $\alpha = 1$, excluded since $\alpha > 1$). First, replacing $N_k = \alpha k + O(1)$ by $\alpha k$ inside $\sum_{d=1}^{k-1}(k-d)\ln(2\sin(\pi d/N_k))$ perturbs each term by $O_{\alpha}(k \cdot \frac{d}{k^2} \cdot \frac{k}{d}) = O_{\alpha}(1)$, totaling $O_{\alpha}(k)$. Next, split $(0, 1]$ at $x_0 := \min(1, \alpha/2)$:
+\emph{Step 2: Numerator perturbation and Riemann-sum singularity control.} Write $N_k = \alpha k + \delta_k$ with $|\delta_k| \le C_0$. For $1 \le d \le k - 1$ and $k$ sufficiently large, both $d / N_k$ and $d / (\alpha k)$ lie in $[c_1 d/k, 1 - c_2]$ for positive constants $c_1, c_2$ depending only on $(\alpha, C_0)$, and $|d/N_k - d/(\alpha k)| \le C_0 d / (\alpha k N_k)$. Since $|\frac{d}{dx}\ln\sin(\pi x)| \le C_3 / x$ on $(0, 1 - c_2]$, each summand $(k-d)\ln(2\sin(\pi d/N_k))$ differs from $(k-d)\ln(2\sin(\pi d/(\alpha k)))$ by at most $k \cdot \frac{C_0 d}{\alpha k N_k} \cdot \frac{C_3 k}{c_1 d} = O_{\alpha, C_0}(1)$; summing over $1 \le d \le k - 1$ produces an error $O_{\alpha, C_0}(k)$.
+
+Next, set $g(x) := (1 - x)\ln(2\sin(\pi x/\alpha))$ on $(0, 1]$ and $x_0 := \min(1, \alpha/2)$.
 \begin{itemize}[leftmargin=1.5em]
-  \item On $(0, x_0]$, $\ln(2\sin(\pi x/\alpha))$ is strictly increasing and concave, while $1 - x$ is decreasing and bounded in $[0, 1]$. Writing $g(x) = g_1(x) + g_2(x)$ where $g_1(x) := \ln(2\sin(\pi x/\alpha))$ (strictly increasing on $(0, x_0]$) and $g_2(x) := -x\ln(2\sin(\pi x/\alpha))$ (continuous on $[0, x_0]$ with bounded total variation $O_{\alpha}(1)$): by monotone Riemann-sum sandwiching on $g_1$,
+  \item On $(0, x_0]$, decompose $g(x) = g_1(x) + g_2(x)$ where $g_1(x) := \ln(2\sin(\pi x/\alpha))$ is strictly increasing and $g_2(x) := -x\ln(2\sin(\pi x/\alpha))$ is continuous on $[0, x_0]$ with finite total variation $V_{\alpha} < \infty$ (since $g_2'(x) = -\ln(2\sin(\pi x/\alpha)) - (\pi x/\alpha)\cot(\pi x/\alpha)$ is integrable on $(0, x_0]$). By monotone Riemann-sum sandwiching on $g_1$,
   \[
     \left|\frac{1}{k}\sum_{d=1}^{\lfloor x_0 k \rfloor} g_1\!\left(\frac{d}{k}\right) - \int_{1/k}^{x_0} g_1(x)\,dx\right| \;\le\; \frac{|g_1(x_0)| + |g_1(1/k)|}{k} \;=\; O_{\alpha}\!\left(\frac{\ln k}{k}\right),
   \]
-  and $\left|\int_0^{1/k} g_1(x)\,dx\right| = O_{\alpha}(\frac{\ln k}{k})$. For the bounded-variation part $g_2$, the Riemann-sum error is $O_{\alpha}(1/k)$.
-  \item On $[x_0, 1]$ (nonempty only when $1 < \alpha < 2$), $g$ is smooth and bounded, so the Riemann-sum error is $O_{\alpha}(1/k)$.
+  and $\left|\int_0^{1/k} g_1(x)\,dx\right| = O_{\alpha}(\frac{\ln k}{k})$. For the bounded-variation part $g_2$, the Riemann-sum error is at most $V_{\alpha}/k = O_{\alpha}(1/k)$.
+  \item On $[x_0, 1]$ (nonempty only when $1 < \alpha < 2$), $g$ is $C^1$ with bounded derivative, so the Riemann-sum error is $O_{\alpha}(1/k)$.
 \end{itemize}
-Multiplying by $k^2$ yields $\sum_{d=1}^{k-1}(k-d)\ln(2\sin(\pi d/N_k)) = k^2 \int_0^1 g(x)\,dx + O_{\alpha}(k \ln k)$, establishing~\eqref{eq:trilog-law}.
+Multiplying by $k^2$ yields $\sum_{d=1}^{k-1}(k-d)\ln(2\sin(\pi d/N_k)) = k^2 \int_0^1 g(x)\,dx + O_{\alpha, C_0}(k \ln k)$, establishing~\eqref{eq:trilog-law}.
 
-\emph{Step 3: Exact trilogarithmic evaluation.} Using the classical Fourier series $\ln(2\sin(\theta/2)) = -\sum_{n=1}^{\infty} \frac{\cos(n\theta)}{n}$ (valid in $L^1(0, 2\pi)$) with $\theta = 2\pi x / \alpha$ and integrating term by term against $(1 - x) \in L^{\infty}(0, 1)$ via $\int_0^1 (1 - x)\cos(\omega x)\,dx = \frac{1 - \cos\omega}{\omega^2} = \frac{2\sin^2(\omega/2)}{\omega^2}$ ($\omega = 2\pi n/\alpha$), we obtain
+\emph{Step 3: Exact trilogarithmic evaluation.} Integrating the $L^1(0, 2\pi)$ Fourier series $\ln(2\sin(\theta/2)) = -\sum_{n=1}^{\infty} \frac{\cos(n\theta)}{n}$ at $\theta = 2\pi x / \alpha$ against $(1 - x) \in L^{\infty}(0, 1)$ via $\int_0^1 (1 - x)\cos(\omega x)\,dx = \frac{1 - \cos\omega}{\omega^2} = \frac{2\sin^2(\omega/2)}{\omega^2}$ ($\omega = 2\pi n/\alpha$) gives
 \[
-  \Lambda(\alpha) \;=\; \sum_{n=1}^{\infty} \frac{1}{n} \cdot \frac{1 - \cos(2\pi n/\alpha)}{(2\pi n/\alpha)^2}
-  \;=\; \frac{\alpha^2}{4\pi^2}\sum_{n=1}^{\infty}\frac{1 - \cos(2\pi n/\alpha)}{n^3}
-  \;=\; \frac{\alpha^2}{4\pi^2}\Bigl(\zeta(3) - \operatorname{Re}\Li_3\bigl(e^{2\pi i / \alpha}\bigr)\Bigr),
+  \Lambda(\alpha) \;=\; \frac{\alpha^2}{4\pi^2}\sum_{n=1}^{\infty}\frac{1 - \cos(2\pi n/\alpha)}{n^3}
+  \;=\; \frac{\alpha^2}{4\pi^2}\Bigl(\zeta(3) - \operatorname{Re}\Li_3\bigl(e^{2\pi i / \alpha}\bigr)\Bigr)
+  \;=\; \frac{\alpha^2}{2\pi^2}\sum_{n=1}^{\infty}\frac{\sin^2(\pi n / \alpha)}{n^3}.
 \]
-proving~\eqref{eq:lambda-alpha}. Hodge-duality invariance follows directly from $\sin^2(\pi n (1 - 1/\alpha)) = \sin^2(\pi n / \alpha)$:
+Hodge-duality invariance follows directly from $\sin^2(\pi n (1 - 1/\alpha)) = \sin^2(\pi n / \alpha)$:
 \[
   (\alpha - 1)^2 \Lambda\!\left(\frac{\alpha}{\alpha - 1}\right)
   \;=\; (\alpha - 1)^2 \cdot \frac{(\alpha/(\alpha-1))^2}{2\pi^2} \sum_{n=1}^{\infty}\frac{\sin^2(\pi n(\alpha-1)/\alpha)}{n^3}
@@ -422,12 +455,12 @@ Finally, the classical distribution identities for $\Li_3$ at roots of unity~\ci
 \end{proof}
 
 % ============================================================================
-\section{Unconditional Resolution of Balan--Wang Conjecture~20 on \texorpdfstring{$\Gr_{>0}(M, 2M-1)$}{Gr>0(M, 2M-1)}}\label{sec:balan-wang}
+\section{Balan--Wang Exponential Stability Bound on \texorpdfstring{$\Gr_{>0}(M, 2M-1)$}{Gr>0(M, 2M-1)}}\label{sec:balan-wang}
 % ============================================================================
 
-We now apply Theorems~\ref{thm:universal-positive}--\ref{thm:trilog} to real phase retrieval stability~\cite{BalanWang2015,Randomstrasse2026}. Let $A \in \R^{N \times M}$ have rows $a_0, \dots, a_{N-1} \in \R^M$ with $\max_{0 \le j < N} \|a_j\|_2 \le 1$ (in particular, unit-norm frame vectors $\|a_j\|_2 = 1$). We say $A$ is \emph{totally positive} ($A \in \Gr_{>0}(M, N)$) if its transpose $A^{\top} \in \R^{M \times N}$ has all $M \times M$ minors strictly positive (or equivalently, all nonzero with consistent orientation after a fixed left $\mathrm{GL}_M(\R)$ action).
+We now apply Theorems~\ref{thm:universal-positive}--\ref{thm:trilog} to real phase retrieval stability~\cite{BalanWang2015,BandeiraCahillMixonNelson2014}. Let $A \in \R^{N \times M}$ have rows $a_0, \dots, a_{N-1} \in \R^M$ with $\max_{0 \le j < N} \|a_j\|_2 \le 1$ (in particular, unit-norm frame vectors $\|a_j\|_2 = 1$). We say $A$ is \emph{totally positive} ($A \in \Gr_{>0}(M, N)$) if its transpose $A^{\top} \in \R^{M \times N}$ has all $M \times M$ minors strictly positive (equivalently, all nonzero with consistent orientation up to a fixed left $\mathrm{GL}_M(\R)$ action).
 
-\begin{theorem}[Unconditional Balan--Wang Conjecture~20 on $\Gr_{>0}(M, 2M-1)$]\label{thm:balan-wang}
+\begin{theorem}[Balan--Wang Exponential Stability Bound on $\Gr_{>0}(M, 2M-1)$]\label{thm:balan-wang}
 For every integer $M \ge 2$ and every totally positive frame $A \in \R^{(2M-1)\times M}$ with $\max_j \|a_j\|_2 \le 1$,
 \begin{equation}\label{eq:bw-exact}
   \omega_M(A) \;:=\; \min_{\substack{S \subset [2M-1] \\ |S| = M}} \sigma_{\min}(A_S)
@@ -457,32 +490,32 @@ Combining these two inequalities with Theorem~\ref{thm:universal-positive} gives
   \;=\; \rho(A) \cdot \max_{|T|=M} p_T(A)
   \;\le\; \rho_{>0}(M, 2M - 1).
 \]
-Taking $M$-th roots and substituting Theorems~\ref{thm:beatty} and~\ref{thm:trilog} at $\alpha = 2$ (noting $2M - 1 = 2M + O(1)$) yields~\eqref{eq:bw-exact} and~\eqref{eq:bw-nonasymp}, and the identical argument applies to $N = \lfloor \alpha M \rfloor$ for any $\alpha > 1$.
+Taking $M$-th roots and substituting Theorems~\ref{thm:beatty} and~\ref{thm:trilog} at $\alpha = 2$ (with $N_M = 2M - 1 = 2M - 1$, $C_0 = 1$) yields~\eqref{eq:bw-exact} and~\eqref{eq:bw-nonasymp}; the identical argument applies to $N = \lfloor \alpha M \rfloor$ for any $\alpha > 1$.
 \end{proof}
 
 \begin{remark}
-At the critical threshold $N = 2M - 1$, every partition $[2M-1] = S \sqcup T$ places at least $M$ rows in one part and at most $M-1$ rows (hence $\sigma_{\min} = 0$) in the other, so $\omega_M(A)$ coincides identically with the Balan--Wang complement-property stability constant $\min_{S \sqcup T = [2M-1]} \max(\sigma_{\min}(A_S), \sigma_{\min}(A_T))$. Theorem~\ref{thm:balan-wang} resolves Balan--Wang Conjecture~20 unconditionally across the entire $M(M-1)$-dimensional positive Grassmannian $\Gr_{>0}(M, 2M-1)$, leaving open only frames with non-positive (non-alternating) oriented matroids—which, as Section~\ref{sec:chasm} reveals, behave fundamentally differently in Pl{\"u}cker space!
+At the critical threshold $N = 2M - 1$, every partition $[2M-1] = S \sqcup T$ places at least $M$ rows in one part and at most $M-1$ rows (hence $\sigma_{\min} = 0$) in the other, so $\omega_M(A)$ coincides identically with the Balan--Wang complement-property stability constant $\min_{S \sqcup T = [2M-1]} \max(\sigma_{\min}(A_S), \sigma_{\min}(A_T))$~\cite{BalanWang2015}. Theorem~\ref{thm:balan-wang} establishes exponential decay uniformly across the $M(M-1)$-dimensional totally positive cell $\Gr_{>0}(M, 2M-1)$. The full real Balan--Wang conjecture over arbitrary (non-positive) oriented matroids remains open, and Section~\ref{sec:chasm} explains why the determinant-ratio mechanism cannot cross from $\Gr_{>0}$ to $\Gr_{\R}$.
 \end{remark}
 
 % ============================================================================
 \section{The Positive-vs-Real Grassmannian Conditioning Chasm}\label{sec:chasm}
 % ============================================================================
 
-Does restricting from the full real Grassmannian $\Gr_{\R}(k, N)$ to the positive Grassmannian $\Gr_{>0}(k, N)$ cost anything in Pl{\"u}cker conditioning? We prove a sharp dichotomy: there is \emph{zero} chasm for $k = 2$ (and $k = N-2$), an \emph{exact} finite chasm opens at the very first non-dual dimension $\Gr(3, 6)$, and asymptotically a \emph{super-exponential phase transition} separates $\rho_{\R}$ from $\rho_{>0}$.
+Does restricting from the full real Grassmannian $\Gr_{\R}(k, N)$ to the positive Grassmannian $\Gr_{>0}(k, N)$ restrict achievable Pl{\"u}cker conditioning? We prove a sharp dichotomy: there is zero separation for $k = 2$ (and $k = N-2$), an exact finite separation opens at the minimal non-dual dimension $\Gr(3, 6)$, and asymptotically a super-exponential separation divides $\rho_{\R}$ from $\rho_{>0}$.
 
 \begin{theorem}[Positive-vs-Real Grassmannian Conditioning Chasm]\label{thm:chasm}
 \leavevmode
 \begin{enumerate}[label=(\alph*), leftmargin=1.8em]
-  \item \textbf{Zero Chasm for $k = 2$ and $k = N - 2$.} For all $N \ge 4$,
+  \item \textbf{Zero Separation for $k = 2$ and $k = N - 2$.} For all $N \ge 4$,
   \[
     \rho_{\R}(2, N) \;=\; \rho_{>0}(2, N) \;=\; \rho_{\R}(N-2, N) \;=\; \rho_{>0}(N-2, N) \;=\; \frac{\sin(\pi/N)}{\sin(\lfloor N/2 \rfloor \pi / N)}.
   \]
-  \item \textbf{First Exact Chasm on $\Gr(3, 6)$.} At the minimal Grassmannian not dual to $k \le 2$,
+  \item \textbf{First Exact Separation on $\Gr(3, 6)$.} At the minimal Grassmannian not dual to $k \le 2$,
   \begin{equation}\label{eq:gr36-chasm}
     \rho_{>0}(3, 6) \;=\; \frac{1}{3} \;<\; \phi^{-1} \;=\; \frac{\sqrt{5} - 1}{2} \;=\; \rho_{\R}(3, 6),
   \end{equation}
-  with exact chasm ratio $\rho_{\R}(3, 6)/\rho_{>0}(3, 6) = \frac{3(\sqrt{5}-1)}{2} \approx 1.854102$. The real optimum $\phi^{-1}$ is attained by the regular icosahedron frame $V_{\mathrm{ico}} \in \R^{3 \times 6}$.
-  \item \textbf{Asymptotic Super-Exponential Phase Transition.} For every fixed aspect ratio $\alpha > 1$ and $N_k := \lfloor \alpha k \rfloor$,
+  with exact ratio $\rho_{\R}(3, 6)/\rho_{>0}(3, 6) = \frac{3(\sqrt{5}-1)}{2} \approx 1.854102$. The real optimum $\phi^{-1}$ is attained by the regular icosahedron frame $V_{\mathrm{ico}} \in \R^{3 \times 6}$.
+  \item \textbf{Asymptotic Super-Exponential Separation.} For every fixed aspect ratio $\alpha > 1$ and $N_k := \lfloor \alpha k \rfloor$,
   \begin{equation}\label{eq:bartlett-bound}
     \liminf_{k \to \infty} \frac{1}{k} \ln \rho_{\R}(k, N_k) \;\ge\; -\alpha \ln 2 \cdot H_2\!\left(\frac{1}{\alpha}\right) - \frac{1}{2},
   \end{equation}
@@ -493,14 +526,14 @@ Does restricting from the full real Grassmannian $\Gr_{\R}(k, N)$ to the positiv
       \rho_{>0}(M, 2M) &\;=\; \exp\!\left(-\frac{7\zeta(3)}{4\pi^2}\,M^2 + O(M \ln M)\right),
     \end{aligned}
   \end{equation}
-  so $\rho_{\R}(M, 2M) / \rho_{>0}(M, 2M) \ge \exp\!\left(+\frac{7\zeta(3)}{4\pi^2}\,M^2 - O(M)\right)$ diverges super-exponentially.
+  so $\rho_{\R}(M, 2M) / \rho_{>0}(M, 2M) \ge \exp\!\left(+\frac{7\zeta(3)}{4\pi^2}\,M^2 - O(M \ln M)\right)$ (and in general $\rho_{\R}(k, \lfloor \alpha k \rfloor) / \rho_{>0}(k, \lfloor \alpha k \rfloor) \ge \exp(+\Lambda(\alpha) k^2 - O_{\alpha}(k \ln k))$) diverges super-exponentially.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \textbf{Part (a).} Let $W \in \Gr_{\R}(2, N)$ have $\rho(W) > 0$, represented by $N$ pairwise non-collinear vectors $v_0, \dots, v_{N-1} \in \R^2 \setminus \{0\}$. Negating any column $v_j \mapsto -v_j$ leaves every $|p_{ij}| = |\det(v_i, v_j)|$ invariant, so we may assume every $v_j$ lies in the half-open upper half-plane $\{r(\cos\theta, \sin\theta) : r > 0,\, 0 \le \theta < \pi\}$. Permuting the columns into strictly increasing polar angle $0 \le \theta_0 < \theta_1 < \dots < \theta_{N-1} < \pi$ leaves $\rho(W)$ unchanged and guarantees $\det(v_i, v_j) = \|v_i\|\|v_j\|\sin(\theta_j - \theta_i) > 0$ for all $i < j$, placing the resulting matrix in $\Gr_{>0}(2, N)$. Thus $\rho_{\R}(2, N) = \rho_{>0}(2, N)$; the equality for $k = N - 2$ follows by Hodge duality.
 
-\textbf{Part (b).} That $\rho_{>0}(3, 6) = 1/3$ is a special case of Theorem~\ref{thm:beatty} (and also admits an elementary three-line zero-division proof directly from the orbit-mean Pl{\"u}cker inequalities $b_1 c \ge a b_1 + b_2^2$, $b_2 c \ge a b_2 + b_1^2$, $b_1 b_2 \ge a^2 + a c$ on $\Gr_{>0}(3, 6)$: adding the first two gives $(b_1+b_2)(c-a) \ge b_1^2+b_2^2 \ge \frac{1}{2}(b_1+b_2)^2$, hence $2(c-a) \ge b_1+b_2$, and squaring yields $4(c-a)^2 \ge (b_1+b_2)^2 \ge 4 b_1 b_2 \ge 4(a^2+ac)$, i.e., $c(c - 3a) \ge 0$, so $c \ge 3a$).
+\textbf{Part (b).} That $\rho_{>0}(3, 6) = 1/3$ is a special case of Theorem~\ref{thm:beatty}. (It also admits a direct three-line zero-division proof from the four cyclic-orbit geometric means $a := G_{[\{0,1,2\}]}$, $b_1 := G_{[\{0,1,3\}]}$, $b_2 := G_{[\{0,1,4\}]}$, $c := G_{[\{0,2,4\}]}$ on $\Gr_{>0}(3, 6)$, which satisfy $b_1 c \ge a b_1 + b_2^2$, $b_2 c \ge a b_2 + b_1^2$, and $b_1 b_2 \ge a^2 + a c$ via Lemma~\ref{lem:gm-superadd} applied to the 3-term Pl{\"u}cker relations: adding the first two gives $(b_1+b_2)(c-a) \ge b_1^2+b_2^2 \ge \frac{1}{2}(b_1+b_2)^2$, hence $2(c-a) \ge b_1+b_2$, and squaring yields $4(c-a)^2 \ge (b_1+b_2)^2 \ge 4 b_1 b_2 \ge 4(a^2+ac)$, i.e., $c(c - 3a) \ge 0$, so $c \ge 3a$.)
 
 For the upper bound on $\Gr_{\R}(3, 6)$: let $W \in \Gr_{\R}(3, 6)$ have full spark ($\rho(W) > 0$). Fixing index $0 \in [6]$ and restricting to the $\binom{5}{2} = 10$ triples containing $0$ produces a subspace $W / \{0\} \in \Gr_{\R}(2, 5)$ whose Pl{\"u}cker coordinates are $q_{\{i, j\}} = p_{\{0, i, j\}}(W)$. Therefore
 \[
@@ -517,9 +550,9 @@ For the lower bound on $\Gr_{\R}(3, 6)$, consider the $3 \times 6$ regular icosa
     \phi & -\phi & 0 & 0 & 1 & 1
   \end{pmatrix}.
 \end{equation}
-Direct computation of all $\binom{6}{3} = 20$ maximal minors over $\Z[\phi]$ (Table~\ref{tab:ico-minors}) shows that exactly $10$ minors equal $\pm 2\phi$ and exactly $10$ minors equal $\pm 2\phi^2$. Hence $\rho(V_{\mathrm{ico}}) = (2\phi)/(2\phi^2) = \phi^{-1}$, proving $\rho_{\R}(3, 6) = \phi^{-1}$. (In oriented-matroid terms~\cite{BjornerLasVergnasSturmfelsWhiteZiegler1999}, $V_{\mathrm{ico}}$ represents the non-alternating rank-$3$ icosahedral chirotope, which cannot be reoriented or permuted into $\Gr_{>0}(3, 6)$.)
+Direct computation of all $\binom{6}{3} = 20$ maximal minors over $\Z[\phi]$ (Table~\ref{tab:ico-minors}, which satisfies all $30$ Grassmann--Pl{\"u}cker relations identically) shows that exactly $10$ minors equal $\pm 2\phi$ and exactly $10$ minors equal $\pm 2\phi^2$. Hence $\rho(V_{\mathrm{ico}}) = (2\phi)/(2\phi^2) = \phi^{-1}$, proving $\rho_{\R}(3, 6) = \phi^{-1}$. (In oriented-matroid terms~\cite{BjornerLasVergnasSturmfelsWhiteZiegler1999}, $V_{\mathrm{ico}}$ represents the non-alternating rank-$3$ icosahedral chirotope, which cannot be reoriented or permuted into $\Gr_{>0}(3, 6)$.)
 
-\textbf{Part (c).} Let $A \in \R^{k \times N_k}$ have i.i.d.\ $\mathcal{N}(0, 1)$ entries, where $N_k = \lfloor \alpha k \rfloor$. We prove via the probabilistic method that with positive probability as $k \to \infty$, $\rho(A)$ achieves the lower bound~\eqref{eq:bartlett-bound}.
+\textbf{Part (c).} Let $A \in \R^{k \times N_k}$ have i.i.d.\ $\mathcal{N}(0, 1)$ entries, where $N_k = \lfloor \alpha k \rfloor$.
 
 \emph{Upper bound on $\max_{|S|=k} |\det A_S|$.} Each column $a_j \in \R^k$ has $\|a_j\|_2^2 \sim \chi_k^2$. For any fixed $\delta > 0$, the standard Chernoff bound for $\chi_k^2$ gives $\Prob(\|a_j\|_2^2 > (1 + \delta) k) \le \exp(-\frac{k}{2}(\delta - \ln(1+\delta)))$. By a union bound over all $N_k = \lfloor \alpha k \rfloor$ columns,
 \[
@@ -530,7 +563,7 @@ On the complementary event, Hadamard's inequality yields
   \max_{|S|=k} |\det A_S| \;\le\; \max_{|S|=k} \prod_{j \in S} \|a_j\|_2 \;\le\; \bigl((1 + \delta) k\bigr)^{k/2}.
 \end{equation}
 
-\emph{Lower bound on $\min_{|S|=k} |\det A_S|$.} Fix any $k$-subset $S \in \binom{[N_k]}{k}$. By Bartlett's decomposition~\cite{Bartlett1933,Muirhead1982}, $|\det A_S|^2 \stackrel{d}{=} \prod_{i=1}^{k} Z_i$, where $Z_i \sim \chi_i^2$ are mutually independent. Fix any $\theta \in (0, 1)$. Since $\E[Z_i^{-\theta/2}] = 2^{-\theta/2}\Gamma((i-\theta)/2)/\Gamma(i/2) < \infty$ (finite even at $i = 1$ because $(1 - \theta)/2 > 0$), independence yields
+\emph{Lower bound on $\min_{|S|=k} |\det A_S|$.} Fix any $k$-subset $S \in \binom{[N_k]}{k}$. By Bartlett's decomposition~\cite{Bartlett1933,Muirhead1982}, $|\det A_S|^2 \stackrel{d}{=} \prod_{i=1}^{k} Z_i$, where $Z_i \sim \chi_i^2$ are mutually independent. Fix any $\theta \in (0, 1)$. Since $\E[Z_i^{-\theta/2}] = 2^{-\theta/2}\Gamma((i-\theta)/2)/\Gamma(i/2) < \infty$ (finite even at $i = 1$ since $(1 - \theta)/2 > 0$), independence yields
 \[
   \E\bigl[|\det A_S|^{-\theta}\bigr] \;=\; 2^{-k\theta/2} \prod_{i=1}^{k} \frac{\Gamma\bigl(\frac{i-\theta}{2}\bigr)}{\Gamma\bigl(\frac{i}{2}\bigr)}.
 \]
@@ -540,29 +573,29 @@ By Stirling's formula, $\ln\frac{\Gamma((i-\theta)/2)}{\Gamma(i/2)} = -\frac{\th
   &\;=\; \frac{k\theta}{2}\ln k - \frac{k\theta}{2}\ln 2 - \frac{\theta}{2}\bigl(k\ln k - k - k\ln 2\bigr) + O_{\theta}(\ln k) \\
   &\;=\; \frac{\theta}{2}\,k + O_{\theta}(\ln k).
 \end{align*}
-Now apply Markov's inequality and a union bound over all $\binom{N_k}{k} \le 2^{\alpha H_2(1/\alpha) k}$ subsets: for any $t_k := \varepsilon^k k^{k/2}$,
+Applying Markov's inequality and a union bound over all $\binom{N_k}{k} \le 2^{\alpha H_2(1/\alpha) k}$ subsets at $t_k := \varepsilon^k k^{k/2}$ yields
 \begin{align*}
   \Prob\!\left(\exists\, S \in \binom{[N_k]}{k} : |\det A_S| \le t_k\right)
   &\;\le\; \binom{N_k}{k} t_k^{\theta}\,\E\bigl[|\det A_S|^{-\theta}\bigr] \\
   &\;\le\; \exp\!\left(k\Bigl(\alpha\ln 2\cdot H_2(1/\alpha) + \theta\ln\varepsilon + \frac{\theta}{2}\Bigr) + O_{\theta}(\ln k)\right).
 \end{align*}
-Choosing any $\varepsilon$ satisfying $\ln\varepsilon < -\frac{1}{\theta}\alpha\ln 2\cdot H_2(1/\alpha) - \frac{1}{2}$, this failure probability vanishes exponentially in $k$. Intersecting with~\eqref{eq:hadamard-gauss}, there exists $A \in \R^{k \times N_k}$ with $\rho(A) \ge (\varepsilon / \sqrt{1+\delta})^k$ for all sufficiently large $k$. Letting $\delta \to 0^+$ and $\theta \to 1^-$ establishes~\eqref{eq:bartlett-bound}, and setting $\alpha = 2$ ($2 H_2(1/2) = 2$, $e^{-2\ln 2 - 1/2} = \frac{1}{4\sqrt{e}}$) gives~\eqref{eq:chasm-asymptotic}.
+Choosing any $\varepsilon$ with $\ln\varepsilon < -\frac{1}{\theta}\alpha\ln 2\cdot H_2(1/\alpha) - \frac{1}{2}$, this failure probability vanishes exponentially in $k$. Intersecting with~\eqref{eq:hadamard-gauss}, there exists $A \in \R^{k \times N_k}$ with $\rho(A) \ge (\varepsilon / \sqrt{1+\delta})^k$ for all sufficiently large $k$. Letting $\delta \to 0^+$ and $\theta \to 1^-$ establishes~\eqref{eq:bartlett-bound}; setting $\alpha = 2$ ($2 H_2(1/2) = 2$, $e^{-2\ln 2 - 1/2} = \frac{1}{4\sqrt{e}}$) and dividing by Theorem~\ref{thm:trilog} gives~\eqref{eq:chasm-asymptotic} and the $\exp(+\Lambda(\alpha)k^2 - O_{\alpha}(k \ln k))$ divergence.
 \end{proof}
 
 \begin{table}[htbp]
 \centering
-\caption{Exact certification of all $20$ maximal minors of the regular icosahedron frame $V_{\mathrm{ico}} \in \R^{3\times 6}$ over $\Z[\phi]$ ($\phi^2 = 1+\phi$). Ten minors equal $\pm 2\phi$ and ten equal $\pm 2\phi^2$, attaining $\rho_{\R}(3, 6) = \phi^{-1} > 1/3 = \rho_{>0}(3, 6)$.}
+\caption{Exact machine-verified certification of all $20$ maximal minors of the regular icosahedron frame $V_{\mathrm{ico}} \in \R^{3\times 6}$ in~\eqref{eq:vico} over $\Z[\phi]$ ($\phi^2 = 1+\phi$). Ten minors equal $\pm 2\phi$ and ten equal $\pm 2\phi^2$, satisfying all $30$ Grassmann--Pl{\"u}cker relations identically and attaining $\rho_{\R}(3, 6) = \phi^{-1} > 1/3 = \rho_{>0}(3, 6)$.}
 \label{tab:ico-minors}
 \small
 \begin{tabular}{@{}lclc|lclc@{}}
 \toprule
 Triple $S$ & $\det(V_{\mathrm{ico}})_S$ & Triple $S$ & $\det(V_{\mathrm{ico}})_S$ & Triple $S$ & $\det(V_{\mathrm{ico}})_S$ & Triple $S$ & $\det(V_{\mathrm{ico}})_S$ \\
 \midrule
-$\{0,1,2\}$ & $+2\phi$   & $\{0,2,5\}$ & $-2\phi^2$ & $\{1,2,3\}$ & $-2\phi^2$ & $\{1,4,5\}$ & $+2\phi$   \\
-$\{0,1,3\}$ & $+2\phi$   & $\{0,3,4\}$ & $-2\phi^2$ & $\{1,2,4\}$ & $-2\phi^2$ & $\{2,3,4\}$ & $+2\phi$   \\
-$\{0,1,4\}$ & $+2\phi^2$ & $\{0,3,5\}$ & $+2\phi$   & $\{1,2,5\}$ & $+2\phi$   & $\{2,3,5\}$ & $+2\phi$   \\
-$\{0,1,5\}$ & $-2\phi^2$ & $\{0,4,5\}$ & $+2\phi$   & $\{1,3,4\}$ & $+2\phi$   & $\{2,4,5\}$ & $+2\phi^2$ \\
-$\{0,2,3\}$ & $+2\phi^2$ & $\{0,2,4\}$ & $+2\phi$   & $\{1,3,5\}$ & $-2\phi^2$ & $\{3,4,5\}$ & $-2\phi^2$ \\
+$\{0,1,2\}$ & $-2\phi$   & $\{0,2,4\}$ & $-2\phi^2$ & $\{1,2,3\}$ & $+2\phi^2$ & $\{1,4,5\}$ & $-2\phi$   \\
+$\{0,1,3\}$ & $-2\phi$   & $\{0,2,5\}$ & $+2\phi$   & $\{1,2,4\}$ & $+2\phi$   & $\{2,3,4\}$ & $-2\phi$   \\
+$\{0,1,4\}$ & $-2\phi^2$ & $\{0,3,4\}$ & $+2\phi$   & $\{1,2,5\}$ & $-2\phi^2$ & $\{2,3,5\}$ & $-2\phi$   \\
+$\{0,1,5\}$ & $+2\phi^2$ & $\{0,3,5\}$ & $-2\phi^2$ & $\{1,3,4\}$ & $-2\phi^2$ & $\{2,4,5\}$ & $-2\phi^2$ \\
+$\{0,2,3\}$ & $-2\phi^2$ & $\{0,4,5\}$ & $-2\phi$   & $\{1,3,5\}$ & $+2\phi$   & $\{3,4,5\}$ & $+2\phi^2$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -582,7 +615,6 @@ $\{0,2,3\}$ & $+2\phi^2$ & $\{0,2,4\}$ & $+2\phi$   & $\{1,3,5\}$ & $-2\phi^2$ &
   legend style={at={(0.5,-0.22)}, anchor=north, legend columns=2, font=\footnotesize, /tikz/every even column/.style={column sep=10pt}},
   title={\textbf{Super-Exponential Positive-vs-Real Grassmannian Conditioning Chasm on $\Gr(M, 2M)$}},
 ]
-% Exact positive Grassmannian points M=2..12
 \addplot[color=blue!75!black, thick, mark=*, mark size=2.2pt] coordinates {
   (2, -0.150515)
   (3, -0.477121)
@@ -598,26 +630,21 @@ $\{0,2,3\}$ & $+2\phi^2$ & $\{0,2,4\}$ & $+2\phi$   & $\{1,3,5\}$ & $-2\phi^2$ &
 };
 \addlegendentry{Exact $\log_{10}\rho_{>0}(M, 2M)$ (Thm.~\ref{thm:beatty})}
 
-% Asymptotic quadratic Apéry law -7*zeta(3)/(4*pi^2*ln 10) * M^2 = -0.09256516 * M^2
 \addplot[color=blue!55!cyan, dashed, thick, domain=2:12, samples=60] {-0.09256516 * x^2};
 \addlegendentry{Ap{\'e}ry law $-\frac{7\zeta(3)}{4\pi^2\ln 10}\,M^2$}
 
-% Linear real Bartlett lower bound M * log10(1/(4*sqrt(e))) = -0.8192075 * M
 \addplot[color=red!75!black, very thick, domain=2:12, samples=40] {-0.8192075 * x};
 \addlegendentry{Real Bartlett bound $M\log_{10}\!\left(\frac{1}{4\sqrt{e}}\right)$}
 
-% Exact real Grassmannian points M=2 (sqrt(2)/2) and M=3 (icosahedron phi^{-1})
 \addplot[color=orange!85!black, only marks, mark=diamond*, mark size=3.5pt] coordinates {
   (2, -0.150515)
   (3, -0.208988)
 };
 \addlegendentry{Exact $\log_{10}\rho_{\R}(M, 2M)$ ($M=2, 3$)}
 
-% Callout for Gr(3,6) chasm
 \draw[->, thick, orange!80!black] (axis cs:3.0, -0.477) -- (axis cs:3.0, -0.23);
 \node[anchor=west, font=\scriptsize, color=orange!75!black] at (axis cs:3.25, -0.05) {$\Gr(3,6)$ chasm: $\frac{1}{3} \to \phi^{-1}$ ($1.854\times$)};
 
-% Callout for asymptotic super-exponential crossover at M ~ 10.3
 \draw[->, thick, red!75!black] (axis cs:7.2, -9.8) -- (axis cs:10.1, -8.5);
 \node[anchor=east, font=\scriptsize, color=red!75!black] at (axis cs:7.15, -9.8) {Super-exponential crossover ($M \approx 10.3$)};
 \end{axis}
@@ -685,27 +712,29 @@ $\{0,2,3\}$ & $+2\phi^2$ & $\{0,2,4\}$ & $+2\phi$   & $\{1,3,5\}$ & $-2\phi^2$ &
 \section{Formal Lean~4.36.0 and AST-Pure Zero-Float Verification}\label{sec:verification}
 % ============================================================================
 
-To provide machine-checked assurance alongside our analytic proofs, the companion repository (\url{https://github.com/lluiseriksson/positive-grassmannian-plucker-chasm}) contains two independent verification suites executed on GitHub Actions CI (green run \texttt{\#46813966973}):
+To provide machine-checked assurance alongside our analytic proofs, the companion repository (\url{https://github.com/lluiseriksson/positive-grassmannian-plucker-chasm}) contains two independent verification suites executed on GitHub Actions CI:
 
 \begin{enumerate}[leftmargin=1.8em]
-  \item \textbf{Standalone Lean~4.36.0 Formalization (\texttt{lean/PositiveGrassmannianChasmCore.lean}).} Compiled under \texttt{-DwarningAsError=true} with zero external dependencies, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{Lean.trustCompiler}, formally proving 14 core theorems (Table~\ref{tab:lean-theorems}): the $r = 2$ and $r = 3$ (standard and wraparound) Universal Interlacing Positive Pl{\"u}cker Identities over an arbitrary commutative ring \texttt{CommRingLike R} via Cramer's $3\times 3$ identity; zero-division ordered-domain proofs of $\rho_{>0}(2, 5) \le \phi^{-1}$, $\rho_{>0}(2, 6) \le 1/2$, $\rho_{>0}(3, 6) \le 1/3$, and the strict chasm $\phi < 2 < 3$; the binary convex minimum-propagation step; exact $\Z[\phi]$ certification of all $20$ icosahedron minors ($10$ of magnitude $2\phi$, $10$ of magnitude $2\phi^2$); the universal Beatty--Sturmian gap balance theorem for all $k > 0, N, i, r \in \N$; lexicographic arc-descent termination; and kernel-decided rational brackets on $\frac{7\zeta(3)}{4\pi^2}$ and $\frac{1}{3} < \phi^{-1}$.
-  \item \textbf{AST-Pure Zero-Float Python Verifier} (\texttt{scripts/verify\_positive\_grassmannian\_chasm.py}). Self-audited via Python's \texttt{ast} module (\texttt{ZERO\_FLOAT\_AST\_CLEAN}: zero float literals, zero \texttt{float()} calls, zero floating-point imports). Using exact \texttt{fractions.Fraction} Gaussian elimination, it certifies all $520$ multi-arc instances of Theorem~\ref{thm:interlacing-plucker} across $7$ totally positive Cauchy Grassmannians ($\Gr_{>0}(2,6)$ through $\Gr_{>0}(5,10)$, $574$ positive minors, exact residual $0$), verifies all $20$ icosahedral minors in $\Z[\phi]$, certifies strict Beatty uniqueness for all $N \le 10$ via rigorous rational interval arithmetic, and outputs exact decimal brackets for $\rho_{>0}(k, N)$ (Table~\ref{tab:rho-values}), $\Lambda(\alpha)$ at $\alpha \in \{3/2, 2, 3, 4, 6\}$, $\exp(-\Lambda(2)) \in [0.80804365, 0.80804366]$, and $\frac{1}{4\sqrt{e}} \in [0.15163266, 0.15163267]$ (\texttt{5/5 pytest}, deterministic \texttt{master\_sha256: 59f1843ac0952fc64d907f2ed5583c18bb0695b4b7790fefcb42a8dff0dfd46b}).
+  \item \textbf{Standalone Lean~4.36.0 Formalization (\texttt{lean/PositiveGrassmannianChasmCore.lean}).} Compiled under \texttt{-DwarningAsError=true} with zero external dependencies, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{Lean.trustCompiler}, formally proving 16 core theorems (Table~\ref{tab:lean-theorems}): the $r = 2$ and $r = 3$ (standard and wraparound) Universal Interlacing Positive Pl{\"u}cker Identities over an arbitrary commutative ring \texttt{CommRingLike R} via Cramer's $3\times 3$ identity; the twisted cyclic shift invariance lemmas (\texttt{twisted\_shift\_k2\_wrap}, \texttt{twisted\_shift\_k3\_wrap}); zero-division ordered-domain proofs of $\rho_{>0}(2, 5) \le \phi^{-1}$, $\rho_{>0}(2, 6) \le 1/2$, $\rho_{>0}(3, 6) \le 1/3$, and the strict chasm $\phi < 2 < 3$; the binary convex minimum-propagation step; exact $\Z[\phi]$ certification of all $20$ icosahedron minors ($10$ of magnitude $2\phi$, $10$ of magnitude $2\phi^2$); the universal Beatty--Sturmian gap balance theorem for all $k > 0, N, i, r \in \N$; lexicographic arc-descent termination; and kernel-decided rational brackets on $\frac{7\zeta(3)}{4\pi^2}$ and $\frac{1}{3} < \phi^{-1}$.
+  \item \textbf{AST-Pure Zero-Float Python Verifier} (\texttt{scripts/verify\_positive\_grassmannian\_chasm.py}). Self-audited via Python's \texttt{ast} module (\texttt{ZERO\_FLOAT\_AST\_CLEAN}: zero float literals, zero \texttt{float()} calls, zero floating-point imports). Using exact \texttt{fractions.Fraction} Gaussian elimination, it certifies all $520$ multi-arc instances of Theorem~\ref{thm:interlacing-plucker} across $7$ totally positive Cauchy Grassmannians ($\Gr_{>0}(2,6)$ through $\Gr_{>0}(5,10)$, $574$ positive minors, exact residual $0$), verifies all $20$ icosahedral minors and all $30$ Grassmann--Pl{\"u}cker relations on $V_{\mathrm{ico}}$ in $\Z[\phi]$, certifies the explicit integer $3 \times 7$ witness $M_{20}$ with $\rho(M_{20}) = 3/10$, verifies strict Beatty uniqueness for all $N \le 10$ via rigorous rational interval arithmetic, and certifies the exact outward-rounded $M$-th root Balan--Wang bounds in Table~\ref{tab:rho-values}, $\Lambda(\alpha)$ at $\alpha \in \{3/2, 2, 3, 4, 6\}$, $\exp(-\Lambda(2)) \in [0.80804365, 0.80804366]$, and $\frac{1}{4\sqrt{e}} \in [0.15163266, 0.15163267]$ (\texttt{5/5 pytest}, deterministic \texttt{master\_sha256: 8fb81ccf32341e563762fd8881c471c2a89b5fc4a0f226904bd41c97866f24e3}).
 \end{enumerate}
 
-\textbf{Scope boundary.} The Lean~4 formalization machine-checks the finite-rank algebraic identities ($r=2, 3$), ordered-domain inequalities, $\Z[\phi]$ icosahedral minor census, and Beatty/descent combinatorial lemmas; the arbitrary-rank analytic steps (Lemma~\ref{lem:gm-superadd}, Lemma~\ref{lem:wharm}, Riemann-sum singularity control in Theorem~\ref{thm:trilog}, and Bartlett Stirling asymptotics in Theorem~\ref{thm:chasm}(c)) are proved by hand in Sections~\ref{sec:interlacing}--\ref{sec:chasm} and cross-checked numerically by exact rational interval arithmetic.
+\textbf{Scope boundary.} The Lean~4 formalization machine-checks the finite-rank algebraic identities ($r=2, 3$), twisted cyclic shift lemmas ($k=2, 3$), ordered-domain inequalities, $\Z[\phi]$ icosahedral minor census, and Beatty/descent combinatorial lemmas; the arbitrary-rank analytic steps (Lemma~\ref{lem:gm-superadd}, Lemma~\ref{lem:wharm}, Riemann-sum singularity control in Theorem~\ref{thm:trilog}, and Bartlett Stirling asymptotics in Theorem~\ref{thm:chasm}(c)) are proved by hand in Sections~\ref{sec:interlacing}--\ref{sec:chasm} and cross-checked by exact rational interval arithmetic.
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of standalone Lean~4.36.0 theorems formally audited with zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{Lean.trustCompiler}.}
+\caption{Summary of all 16 standalone Lean~4.36.0 theorems formally audited with zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{Lean.trustCompiler}.}
 \label{tab:lean-theorems}
 \footnotesize
-\begin{tabular}{@{}l p{6.2cm} l@{}}
+\begin{tabular}{@{}l p{6.0cm} l@{}}
 \toprule
 Lean~4 Theorem Identifier & Mathematical Content & Axioms Used \\
 \midrule
 \texttt{plucker\_interlacing\_r2} & 3-term positive interlacing identity over \texttt{CommRingLike R} & \texttt{[propext]} \\
 \texttt{plucker\_interlacing\_r3} & 4-term positive interlacing identity ($r=3$) via Cramer's rule & \texttt{[propext]} \\
 \texttt{plucker\_interlacing\_r3\_wrap} & Wraparound ordering ($y_1 < x_1 < \dots$) positive identity & \texttt{[propext]} \\
+\texttt{twisted\_shift\_k2\_wrap} & Twisted cyclic shift Pl{\"u}cker invariance for $k=2$ & \texttt{[propext]} \\
+\texttt{twisted\_shift\_k3\_wrap} & Twisted cyclic shift Pl{\"u}cker invariance for $k=3$ & \texttt{[propext]} \\
 \texttt{gr25\_golden\_ratio\_bound} & Zero-division ordered-domain proof of $\rho_{>0}(2, 5) \le \phi^{-1}$ & \texttt{[propext]} \\
 \texttt{gr26\_half\_bound} & Zero-division ordered-domain proof of $\rho_{>0}(2, 6) \le 1/2$ & \texttt{[propext]} \\
 \texttt{gr36\_positive\_one\_third\_bound} & Pure 3-line polynomial proof of $\rho_{>0}(3, 6) \le 1/3$ & \texttt{[propext]} \\
@@ -723,22 +752,22 @@ Lean~4 Theorem Identifier & Mathematical Content & Axioms Used \\
 
 \begin{table}[htbp]
 \centering
-\caption{Exact Beatty--Sturmian maximizers and zero-float rational interval brackets for $\rho_{>0}(k, N)$ and the induced Balan--Wang bound $(\rho_{>0}(M, 2M-1))^{1/M}$.}
+\caption{Exact Beatty--Sturmian maximizers, zero-float rational interval brackets for $\rho_{>0}(k, N)$, and exact outward-certified $M$-th root Balan--Wang upper bounds $(\rho_{>0}(M, 2M-1))^{1/M}$.}
 \label{tab:rho-values}
 \small
 \begin{tabular}{@{}llll@{}}
 \toprule
-Grassmannian & Beatty Subset $S_{\mathrm{Beatty}}$ & Exact $\rho_{>0}(k, N)$ Bracket (8 digits) & Exact Form / Notes \\
+Grassmannian & Beatty Subset $S_{\mathrm{Beatty}}$ & Exact $\rho_{>0}(k, N)$ Bracket (8 digits) & Exact Form / Certified BW Bound \\
 \midrule
-$\Gr_{>0}(2, 5)$  & $\{0, 2\}$             & $[0.61803398,\, 0.61803399]$ & $\phi^{-1}$ (equals $\rho_{\R}$) \\
+$\Gr_{>0}(2, 5)$  & $\{0, 2\}$             & $[0.61803398,\, 0.61803399]$ & $\phi^{-1}$ (dual $(3,5)$: $\omega_3 \le 0.85180$) \\
 $\Gr_{>0}(2, 6)$  & $\{0, 3\}$             & $[0.50000000,\, 0.50000000]$ & $1/2$ (equals $\rho_{\R}$) \\
 $\Gr_{>0}(3, 6)$  & $\{0, 2, 4\}$          & $[0.33333333,\, 0.33333334]$ & $1/3 < \phi^{-1} = \rho_{\R}(3,6)$ \\
 $\Gr_{>0}(3, 7)$  & $\{0, 2, 4\}$          & $[0.24697960,\, 0.24697961]$ & Hodge dual of $(4, 7)$ \\
-$\Gr_{>0}(4, 7)$  & $\{0, 1, 3, 5\}$       & $[0.24697960,\, 0.24697961]$ & BW bound $\omega_4 \le 0.70497$ \\
+$\Gr_{>0}(4, 7)$  & $\{0, 1, 3, 5\}$       & $[0.24697960,\, 0.24697961]$ & Certified $\omega_4 \le 0.70497$ \\
 $\Gr_{>0}(4, 8)$  & $\{0, 2, 4, 6\}$       & $[0.10355339,\, 0.10355340]$ & $(\sqrt{2}-1)/4$ \\
-$\Gr_{>0}(5, 9)$  & $\{0, 1, 3, 5, 7\}$    & $[0.06417777,\, 0.06417778]$ & BW bound $\omega_5 \le 0.57723$ \\
+$\Gr_{>0}(5, 9)$  & $\{0, 1, 3, 5, 7\}$    & $[0.06417777,\, 0.06417778]$ & Certified $\omega_5 \le 0.57741$ \\
 $\Gr_{>0}(5, 10)$ & $\{0, 2, 4, 6, 8\}$    & $[0.02111456,\, 0.02111457]$ & Balanced $M = 5$ \\
-$\Gr_{>0}(6, 11)$ & $\{0, 1, 3, 5, 7, 9\}$ & $[0.01086355,\, 0.01086356]$ & BW bound $\omega_6 \le 0.47060$ \\
+$\Gr_{>0}(6, 11)$ & $\{0, 1, 3, 5, 7, 9\}$ & $[0.01086355,\, 0.01086356]$ & Certified $\omega_6 \le 0.47062$ \\
 $\Gr_{>0}(6, 12)$ & $\{0, 2, 4, 6, 8, 10\}$& $[0.00282044,\, 0.00282045]$ & Balanced $M = 6$ \\
 \bottomrule
 \end{tabular}
@@ -748,22 +777,30 @@ $\Gr_{>0}(6, 12)$ & $\{0, 2, 4, 6, 8, 10\}$& $[0.00282044,\, 0.00282045]$ & Bala
 \section{Open Problems}\label{sec:open-problems}
 % ============================================================================
 
-Our results reveal three natural frontier problems connecting Grassmannian geometry, oriented matroids, and phase retrieval stability:
+Our results reveal three natural open problems connecting Grassmannian geometry, oriented matroids, and phase retrieval stability:
 
 \begin{openproblem}[Exact Values and Asymptotic Exponent of $\rho_{\R}(k, N)$]\label{op:real-rho}
-Determine the exact value of $\rho_{\R}(3, 7)$ (numerical optimization yields $\rho_{\R}(3, 7) \ge 0.3293 > 0.24698 = \rho_{>0}(3, 7)$) and determine the exact real-Grassmannian linear exponent
+Determine the exact value of $\rho_{\R}(3, 7)$. The explicit integer matrix
+\[
+  M_{20} \;:=\; \begin{pmatrix}
+    20 & 0 & 0 & -12 & 6 & 14 & -6 \\
+    0 & 20 & 0 & 6 & 14 & 10 & 15 \\
+    0 & 0 & 20 & -17 & 20 & -6 & 12
+  \end{pmatrix} \;\in\; \Z^{3 \times 7}
+\]
+has all $35$ maximal minors bounded between $2400$ and $8000$ (certified in exact integer arithmetic by our verification suite), proving $\rho_{\R}(3, 7) \ge \frac{3}{10} = 0.30 > 0.24698 \approx \rho_{>0}(3, 7)$. More generally, determine the exact real-Grassmannian linear exponent
 \[
   c_{\R}(\alpha) \;:=\; \lim_{k \to \infty} \frac{1}{k} \ln \rho_{\R}(k, \lfloor \alpha k \rfloor).
 \]
 Theorem~\ref{thm:chasm}(c) proves $c_{\R}(2) \ge -\ln(4\sqrt{e}) \approx -1.8863$. Does $c_{\R}(2)$ equal a sharp constant attainable by Paley/conference equiangular tight frames or Hadamard-bordered designs, and does $\rho_{\R}(M, 2M)$ decay strictly exponentially ($c_{\R}(2) < 0$)?
 \end{openproblem}
 
-\begin{openproblem}[Sharp Positroid / Oriented-Matroid Threshold for the Super-Exponential Barrier]\label{op:oriented-matroid}
+\begin{openproblem}[Oriented-Matroid Threshold for the Super-Exponential Barrier]\label{op:oriented-matroid}
 For a uniform rank-$k$ realizable oriented matroid $\chi$ on $[N]$, let $\rho_{\chi} := \sup_{W \in \Gr_{\chi}(k, N)} \rho(W)$. Theorem~\ref{thm:trilog} shows $\rho_{\chi} = \exp(-\Theta(k^2))$ when $\chi$ is the alternating (totally positive) matroid, while Theorem~\ref{thm:chasm}(c) shows $\max_{\chi} \rho_{\chi} = \exp(-O(k))$. Which combinatorial invariant of $\chi$ (such as the minimum number of mutation flips from the alternating matroid, or the size of the largest totally positive minor) governs the transition from $\exp(-\Theta(k^2))$ to $\exp(-\Theta(k))$?
 \end{openproblem}
 
-\begin{openproblem}[Extending Balan--Wang Conjecture~20 Beyond Positive Oriented Matroids]\label{op:bw-full}
-Theorem~\ref{thm:balan-wang} resolves Balan--Wang Conjecture~20 unconditionally on $\Gr_{>0}(M, 2M-1)$ because $\rho_{>0}(M, 2M-1)^{1/M}$ decays exponentially in $M$. On the full real Grassmannian $\Gr_{\R}(M, 2M-1)$, Theorem~\ref{thm:chasm}(c) shows that $\rho_{\R}(M, 2M-1)^{1/M}$ does \emph{not} decay to $0$ (it stays bounded below by a positive constant $\ge \frac{1}{4\sqrt{e}} - o(1)$)! Consequently, any proof of Balan--Wang Conjecture~20 on all of $\Gr_{\R}(M, 2M-1)$ \emph{cannot} proceed solely via the Pl{\"u}cker ratio $\rho(A)$ plus Hadamard's inequality—it must exploit the gap between $\sigma_{\min}(A_S)$ and $|\det A_S|^{1/M}$ or the sub-Hadamard bound $\max_{|T|=M}|\det A_T| \ll 1$ forced by overlapping rows. Can an explicit sub-Hadamard determinant inequality close this gap?
+\begin{openproblem}[Extending the Balan--Wang Stability Bound Beyond Positive Oriented Matroids]\label{op:bw-full}
+Theorem~\ref{thm:balan-wang} proves exponential decay of $\omega_M(A)$ unconditionally on $\Gr_{>0}(M, 2M-1)$ because $\rho_{>0}(M, 2M-1)^{1/M}$ decays exponentially in $M$. On the full real Grassmannian $\Gr_{\R}(M, 2M-1)$, deleting a single column from a $M \times 2M$ matrix can only keep or increase $\min|p_S|/\max|p_S|$, so monotonicity $\rho_{\R}(M, 2M-1) \ge \rho_{\R}(M, 2M)$ combined with Theorem~\ref{thm:chasm}(c) shows that $\rho_{\R}(M, 2M-1)^{1/M}$ does \emph{not} decay to $0$ (it stays bounded below by $\frac{1}{4\sqrt{e}} - o(1)$). Consequently, any proof of the full real Balan--Wang conjecture on $\Gr_{\R}(M, 2M-1)$ \emph{cannot} proceed solely via the Pl{\"u}cker ratio $\rho(A)$ plus Hadamard's inequality—it must exploit the gap between $\sigma_{\min}(A_S)$ and $|\det A_S|^{1/M}$ or a sub-Hadamard bound $\max_{|T|=M}|\det A_T| \ll 1$ forced by overlapping rows. Can an explicit sub-Hadamard determinant inequality close this gap?
 \end{openproblem}
 
 \section*{Acknowledgments}

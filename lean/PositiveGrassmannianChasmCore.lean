@@ -471,11 +471,10 @@ moving `v0` to the end with sign `(-1)^{2-1} = -1` preserves the Plücker
 coordinate of every wraparound pair `{0, a}`: `det2 a (-v0) = det2 v0 a`. -/
 theorem twisted_shift_k2_wrap (v0 a : R × R) :
     det2 a (-ᵣv0.1, -ᵣv0.2) = det2 v0 a := by
-  unfold det2
+  unfold det2 rsub
   dsimp only
-  rw [mul_neg, mul_neg, rsub, neg_neg, CommRingLike.add_comm]
-  rw [CommRingLike.mul_comm a.2 v0.1, CommRingLike.mul_comm a.1 v0.2]
-  rfl
+  rw [mul_neg, mul_neg, neg_neg, CommRingLike.add_comm,
+      CommRingLike.mul_comm a.2 v0.1, CommRingLike.mul_comm a.1 v0.2]
 
 /-- Twisted Cyclic Shift Invariance (Lemma 2.2) for `k = 3`:
 moving `v0` to the end with sign `(-1)^{3-1} = +1` preserves the Plücker
