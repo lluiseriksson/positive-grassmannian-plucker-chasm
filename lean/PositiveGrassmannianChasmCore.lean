@@ -656,13 +656,10 @@ theorem gr25_golden_ratio_bound {a b phi : R}
       have p4 : (a *ᵣ phi) *ᵣ a = (a *ᵣ a) *ᵣ phi := by ac_rfl
       rw [p1, p2, p3, p4, hphi_eq]
       simp only [CommRingLike.left_distrib, neg_add, mul_one]
-      have hc1 :
-          (((b *ᵣ b) +ᵣ ((b *ᵣ (a *ᵣ phi)) +ᵣ (-ᵣ(a *ᵣ b))))
-           +ᵣ ((-ᵣ(b *ᵣ (a *ᵣ phi))) +ᵣ (((-ᵣ((a *ᵣ a) *ᵣ phi)) +ᵣ (-ᵣ(a *ᵣ a))) +ᵣ ((a *ᵣ a) *ᵣ phi))))
-          = ((b *ᵣ b) +ᵣ ((-ᵣ(a *ᵣ b)) +ᵣ (-ᵣ(a *ᵣ a))))
-            +ᵣ (((b *ᵣ (a *ᵣ phi)) +ᵣ (-ᵣ(b *ᵣ (a *ᵣ phi))))
-               +ᵣ (((a *ᵣ a) *ᵣ phi) +ᵣ (-ᵣ((a *ᵣ a) *ᵣ phi)))) := by ac_rfl
-      rw [hc1, add_right_neg, add_right_neg, add_zero, add_zero]
+      calc _ = ((b *ᵣ b) +ᵣ ((-ᵣ(a *ᵣ b)) +ᵣ (-ᵣ(a *ᵣ a))))
+               +ᵣ (((b *ᵣ (a *ᵣ phi)) +ᵣ (-ᵣ(b *ᵣ (a *ᵣ phi))))
+                   +ᵣ (((a *ᵣ a) *ᵣ phi) +ᵣ (-ᵣ((a *ᵣ a) *ᵣ phi)))) := by ac_rfl
+           _ = _ := by rw [add_right_neg, add_right_neg, add_zero, add_zero]
     rw [hid]
     exact sub_nonneg_of_le hineq
   have hphi_gt_one : 𝟙 <ᵣ phi := by
@@ -712,11 +709,9 @@ theorem gr26_half_bound {y2 y3 : R}
   have hfac : 𝟘 ≤ᵣ (y3 +ᵣ 𝟙) *ᵣ (y3 -ᵣ 𝟚) := by
     have hid : (y3 +ᵣ 𝟙) *ᵣ (y3 -ᵣ 𝟚) = (y3 *ᵣ y3) -ᵣ (y3 +ᵣ 𝟚) := by
       simp only [rsub, twoR, right_distrib, CommRingLike.left_distrib,
-                 CommRingLike.one_mul, mul_one, mul_neg, neg_mul, neg_add, neg_neg]
-      have hc :
-          (((y3 *ᵣ y3) +ᵣ ((-ᵣy3) +ᵣ (-ᵣy3))) +ᵣ (y3 +ᵣ ((-ᵣ𝟙) +ᵣ (-ᵣ𝟙))))
-          = ((y3 *ᵣ y3) +ᵣ ((-ᵣy3) +ᵣ ((-ᵣ𝟙) +ᵣ (-ᵣ𝟙)))) +ᵣ (y3 +ᵣ (-ᵣy3)) := by ac_rfl
-      rw [hc, add_right_neg, add_zero]
+                 CommRingLike.one_mul, mul_one, mul_neg, neg_add]
+      calc _ = ((y3 *ᵣ y3) +ᵣ ((-ᵣy3) +ᵣ ((-ᵣ𝟙) +ᵣ (-ᵣ𝟙)))) +ᵣ (y3 +ᵣ (-ᵣy3)) := by ac_rfl
+           _ = _ := by rw [add_right_neg, add_zero]
     rw [hid]
     exact sub_nonneg_of_le hcomb
   have hpos : 𝟘 <ᵣ y3 +ᵣ 𝟙 := add_pos hy3 (OrderedDomain.zero_lt_one (R := R))
@@ -767,14 +762,15 @@ theorem gr36_positive_one_third_bound {a b1 b2 c : R}
     le_of_mul_le_mul_pos_left zero_lt_four hchain
   have hfinal : 𝟘 ≤ᵣ c *ᵣ (c -ᵣ (𝟛 *ᵣ a)) := by
     have hid : c *ᵣ (c -ᵣ (𝟛 *ᵣ a)) = ((c -ᵣ a) *ᵣ (c -ᵣ a)) -ᵣ ((a *ᵣ a) +ᵣ (a *ᵣ c)) := by
-      simp only [sub_mul_sub, mul_sub, three_mul, rsub, CommRingLike.left_distrib, neg_add, neg_neg]
+      simp only [sub_mul_sub, mul_sub, three_mul, rsub, CommRingLike.left_distrib, neg_add]
       have p1 : a *ᵣ c = c *ᵣ a := CommRingLike.mul_comm a c
       rw [p1]
-      have hc2 :
-          (((c *ᵣ c) +ᵣ (a *ᵣ a)) +ᵣ ((-ᵣ(c *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a)))) +ᵣ ((-ᵣ(a *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a)))
-          = ((c *ᵣ c) +ᵣ (((-ᵣ(c *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a))) +ᵣ (-ᵣ(c *ᵣ a))))
-            +ᵣ ((a *ᵣ a) +ᵣ (-ᵣ(a *ᵣ a))) := by ac_rfl
-      rw [hc2, add_right_neg, add_zero]
+      symm
+      calc _ = ((c *ᵣ c) +ᵣ (((-ᵣ(c *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a))) +ᵣ (-ᵣ(c *ᵣ a))))
+               +ᵣ ((a *ᵣ a) +ᵣ (-ᵣ(a *ᵣ a))) := by ac_rfl
+           _ = (c *ᵣ c) +ᵣ (((-ᵣ(c *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a))) +ᵣ (-ᵣ(c *ᵣ a))) := by
+               rw [add_right_neg, add_zero]
+           _ = _ := by ac_rfl
     rw [hid]
     exact sub_nonneg_of_le hdiv4
   apply le_of_sub_nonneg
@@ -789,10 +785,8 @@ theorem golden_ratio_lt_three {phi : R} (hphi : 𝟘 <ᵣ phi) (heq : phi *ᵣ p
     have hid : (phi +ᵣ 𝟙) *ᵣ (𝟚 -ᵣ phi) = 𝟙 := by
       simp only [rsub, twoR, right_distrib, CommRingLike.left_distrib,
                  CommRingLike.one_mul, mul_one, mul_neg, neg_add, heq]
-      have hre :
-          (((phi +ᵣ phi) +ᵣ ((-ᵣphi) +ᵣ (-ᵣ𝟙))) +ᵣ ((𝟙 +ᵣ 𝟙) +ᵣ (-ᵣphi)))
-          = 𝟙 +ᵣ (((phi +ᵣ (-ᵣphi)) +ᵣ (phi +ᵣ (-ᵣphi))) +ᵣ (𝟙 +ᵣ (-ᵣ𝟙))) := by ac_rfl
-      rw [hre, add_right_neg, add_right_neg, add_zero, add_zero, add_zero]
+      calc _ = 𝟙 +ᵣ (((phi +ᵣ (-ᵣphi)) +ᵣ (phi +ᵣ (-ᵣphi))) +ᵣ (𝟙 +ᵣ (-ᵣ𝟙))) := by ac_rfl
+           _ = 𝟙 := by rw [add_right_neg, add_right_neg, add_zero, add_zero, add_zero]
     rw [hid]
     exact OrderedDomain.zero_lt_one (R := R)
   have hpos : 𝟘 <ᵣ phi +ᵣ 𝟙 := add_pos hphi (OrderedDomain.zero_lt_one (R := R))
@@ -954,20 +948,27 @@ theorem beatty_gap_balance (k N i r : Nat) (hk : 0 < k) :
   have hi_mod : (i * N) % k < k := Nat.mod_lt _ hk
   have hr_mod : (r * N) % k < k := Nat.mod_lt _ hk
   have hsum : i * N + r * N = k * ((i * N) / k + (r * N) / k) + ((i * N) % k + (r * N) % k) := by
-    rw [Nat.mul_add]
-    omega
+    calc i * N + r * N
+        = (k * ((i * N) / k) + (i * N) % k) + (k * ((r * N) / k) + (r * N) % k) := by
+            conv => lhs; rw [hi_div, hr_div]
+      _ = (k * ((i * N) / k) + k * ((r * N) / k)) + ((i * N) % k + (r * N) % k) := by ac_rfl
+      _ = k * ((i * N) / k + (r * N) / k) + ((i * N) % k + (r * N) % k) := by rw [Nat.mul_add]
   have hdiv_sum : (i * N + r * N) / k =
       ((i * N) / k + (r * N) / k) + ((i * N) % k + (r * N) % k) / k := by
     rw [hsum, Nat.mul_add_div hk]
-  have hcarry_le : ((i * N) % k + (r * N) % k) / k ≤ 1 := by
-    have h2 : ((i * N) % k + (r * N) % k) / k < 2 :=
-      (Nat.div_lt_iff_lt_mul hk).mpr (by omega)
-    omega
+  have hlt2k : (i * N) % k + (r * N) % k < k * 2 := by
+    rw [Nat.mul_two]
+    exact Nat.add_lt_add hi_mod hr_mod
+  have hcarry_lt2 : ((i * N) % k + (r * N) % k) / k < 2 :=
+    (Nat.div_lt_iff_lt_mul hk).mpr (by rw [Nat.mul_comm]; exact hlt2k)
+  have hcarry_le : ((i * N) % k + (r * N) % k) / k ≤ 1 := Nat.le_of_lt_succ hcarry_lt2
   rw [hdiv_sum]
-  generalize (i * N) / k = q1
-  generalize (r * N) / k = q2
-  generalize ((i * N) % k + (r * N) % k) / k = c at hcarry_le ⊢
-  omega
+  have hsub_eq :
+      ((i * N) / k + (r * N) / k) + ((i * N) % k + (r * N) % k) / k - (i * N) / k =
+      (r * N) / k + ((i * N) % k + (r * N) % k) / k := by
+    rw [Nat.add_assoc, Nat.add_sub_cancel_left]
+  rw [hsub_eq]
+  exact ⟨Nat.le_add_right _ _, Nat.add_le_add_left hcarry_le _⟩
 
 /-- Exact lexicographic descent of `(num_arcs, min_arc_len)` in Step 9 of Theorem 2. -/
 theorem arc_descent_lex (r l : Nat) (hr : 2 ≤ r) :
