@@ -763,7 +763,7 @@ theorem gr36_positive_one_third_bound {a b1 b2 c : R}
   have hfinal : 𝟘 ≤ᵣ c *ᵣ (c -ᵣ (𝟛 *ᵣ a)) := by
     have hid : c *ᵣ (c -ᵣ (𝟛 *ᵣ a)) = ((c -ᵣ a) *ᵣ (c -ᵣ a)) -ᵣ ((a *ᵣ a) +ᵣ (a *ᵣ c)) := by
       simp only [three_mul, rsub, right_distrib, CommRingLike.left_distrib,
-                 mul_neg, neg_mul, neg_mul_neg, neg_add]
+                 mul_neg, neg_mul, neg_neg, neg_add]
       have p1 : a *ᵣ c = c *ᵣ a := CommRingLike.mul_comm a c
       rw [p1]
       symm
