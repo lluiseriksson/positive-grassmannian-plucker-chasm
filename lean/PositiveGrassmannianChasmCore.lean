@@ -294,7 +294,7 @@ theorem cyclic_cancel3 (a1 a2 b1 b2 c1 c2 : R) :
   have hsub2 : ∀ p q r s : R, (p -ᵣ q) -ᵣ (r -ᵣ s) = (p +ᵣ s) -ᵣ (q +ᵣ r) := by
     intro p q r s
     unfold rsub
-    rw [neg_add, neg_neg]
+    rw [neg_add, neg_neg, neg_add]
     ac_rfl
   rw [hsub2, sub_add_sub]
   have heq : ((a1 *ᵣ (b1 *ᵣ c2)) +ᵣ (b1 *ᵣ (a2 *ᵣ c1))) +ᵣ (c1 *ᵣ (a1 *ᵣ b2)) =
@@ -321,9 +321,9 @@ theorem cramer3_x (a b c d : Vec3 R) :
       +ᵣ (d.x *ᵣ ((b.y *ᵣ c.z) -ᵣ (b.z *ᵣ c.y))) := by
     unfold det3 dot3 cross3
     dsimp only
-    rw [mul_sub, mul_sub, mul_sub, mul_sub, mul_sub, mul_sub]
+    simp only [mul_sub]
     have hsub2 : ∀ p q r s : R, (p -ᵣ q) -ᵣ (r -ᵣ s) = (p +ᵣ s) -ᵣ (q +ᵣ r) := by
-      intro p q r s; unfold rsub; rw [neg_add, neg_neg]; ac_rfl
+      intro p q r s; unfold rsub; rw [neg_add, neg_neg, neg_add]; ac_rfl
     rw [sub_add_sub, sub_add_sub, hsub2, sub_add_sub]
     apply sub_eq_sub_of_add_eq
     have t1 : b.y *ᵣ (c.z *ᵣ d.x) = d.x *ᵣ (b.y *ᵣ c.z) := by ac_rfl
@@ -649,15 +649,13 @@ theorem gr25_golden_ratio_bound {a b phi : R}
     a *ᵣ phi ≤ᵣ b := by
   have hdiff : 𝟘 ≤ᵣ (b -ᵣ (a *ᵣ phi)) *ᵣ (b +ᵣ (a *ᵣ (phi -ᵣ 𝟙))) := by
     have hid : (b -ᵣ (a *ᵣ phi)) *ᵣ (b +ᵣ (a *ᵣ (phi -ᵣ 𝟙))) = (b *ᵣ b) -ᵣ ((a *ᵣ b) +ᵣ (a *ᵣ a)) := by
-      unfold rsub
-      rw [CommRingLike.left_distrib a phi (-ᵣ𝟙), right_distrib,
-          CommRingLike.left_distrib, CommRingLike.left_distrib]
-      rw [neg_mul, mul_neg, mul_neg, neg_mul_neg, mul_one, neg_add]
+      simp only [rsub, right_distrib, CommRingLike.left_distrib, neg_mul, mul_neg, neg_add, neg_neg, mul_one]
       have p1 : (a *ᵣ phi) *ᵣ (a *ᵣ phi) = (a *ᵣ a) *ᵣ (phi *ᵣ phi) := by ac_rfl
       have p2 : (a *ᵣ phi) *ᵣ b = b *ᵣ (a *ᵣ phi) := by ac_rfl
-      have p3 : b *ᵣ (-ᵣa) = -ᵣ(a *ᵣ b) := by rw [mul_neg, CommRingLike.mul_comm b a]
+      have p3 : b *ᵣ a = a *ᵣ b := CommRingLike.mul_comm b a
       have p4 : (a *ᵣ phi) *ᵣ a = (a *ᵣ a) *ᵣ phi := by ac_rfl
-      rw [p1, p2, p3, p4, hphi_eq, CommRingLike.left_distrib, mul_one, neg_add]
+      rw [p1, p2, p3, p4, hphi_eq]
+      simp only [CommRingLike.left_distrib, neg_add, mul_one]
       have hc1 :
           (((b *ᵣ b) +ᵣ ((b *ᵣ (a *ᵣ phi)) +ᵣ (-ᵣ(a *ᵣ b))))
            +ᵣ ((-ᵣ(b *ᵣ (a *ᵣ phi))) +ᵣ (((-ᵣ((a *ᵣ a) *ᵣ phi)) +ᵣ (-ᵣ(a *ᵣ a))) +ᵣ ((a *ᵣ a) *ᵣ phi))))
@@ -665,7 +663,6 @@ theorem gr25_golden_ratio_bound {a b phi : R}
             +ᵣ (((b *ᵣ (a *ᵣ phi)) +ᵣ (-ᵣ(b *ᵣ (a *ᵣ phi))))
                +ᵣ (((a *ᵣ a) *ᵣ phi) +ᵣ (-ᵣ((a *ᵣ a) *ᵣ phi)))) := by ac_rfl
       rw [hc1, add_right_neg, add_right_neg, add_zero, add_zero]
-      ac_rfl
     rw [hid]
     exact sub_nonneg_of_le hineq
   have hphi_gt_one : 𝟙 <ᵣ phi := by
@@ -714,14 +711,12 @@ theorem gr26_half_bound {y2 y3 : R}
     exact OrderedDomain.le_trans h1' h2
   have hfac : 𝟘 ≤ᵣ (y3 +ᵣ 𝟙) *ᵣ (y3 -ᵣ 𝟚) := by
     have hid : (y3 +ᵣ 𝟙) *ᵣ (y3 -ᵣ 𝟚) = (y3 *ᵣ y3) -ᵣ (y3 +ᵣ 𝟚) := by
-      unfold rsub twoR
-      rw [right_distrib, CommRingLike.left_distrib, CommRingLike.left_distrib,
-          CommRingLike.one_mul, mul_neg, neg_add, neg_add, CommRingLike.left_distrib, mul_one]
+      simp only [rsub, twoR, right_distrib, CommRingLike.left_distrib,
+                 CommRingLike.one_mul, mul_one, mul_neg, neg_mul, neg_add, neg_neg]
       have hc :
           (((y3 *ᵣ y3) +ᵣ ((-ᵣy3) +ᵣ (-ᵣy3))) +ᵣ (y3 +ᵣ ((-ᵣ𝟙) +ᵣ (-ᵣ𝟙))))
           = ((y3 *ᵣ y3) +ᵣ ((-ᵣy3) +ᵣ ((-ᵣ𝟙) +ᵣ (-ᵣ𝟙)))) +ᵣ (y3 +ᵣ (-ᵣy3)) := by ac_rfl
       rw [hc, add_right_neg, add_zero]
-      ac_rfl
     rw [hid]
     exact sub_nonneg_of_le hcomb
   have hpos : 𝟘 <ᵣ y3 +ᵣ 𝟙 := add_pos hy3 (OrderedDomain.zero_lt_one (R := R))
@@ -762,8 +757,7 @@ theorem gr36_positive_one_third_bound {a b1 b2 c : R}
       (mul_le_mul_of_nonneg_right hstep2 hnonneg_s)
       (mul_le_mul_of_nonneg_left hstep2 hnonneg_r)
   have h4sq : (𝟚 *ᵣ (c -ᵣ a)) *ᵣ (𝟚 *ᵣ (c -ᵣ a)) = 𝟜 *ᵣ ((c -ᵣ a) *ᵣ (c -ᵣ a)) := by
-    rw [two_mul, two_mul, four_mul]
-    rw [right_distrib, CommRingLike.left_distrib, CommRingLike.left_distrib]
+    simp only [two_mul, four_mul, right_distrib, CommRingLike.left_distrib]
   rw [h4sq] at hsq2
   have hchain : 𝟜 *ᵣ ((a *ᵣ a) +ᵣ (a *ᵣ c)) ≤ᵣ 𝟜 *ᵣ ((c -ᵣ a) *ᵣ (c -ᵣ a)) :=
     OrderedDomain.le_trans
@@ -773,20 +767,14 @@ theorem gr36_positive_one_third_bound {a b1 b2 c : R}
     le_of_mul_le_mul_pos_left zero_lt_four hchain
   have hfinal : 𝟘 ≤ᵣ c *ᵣ (c -ᵣ (𝟛 *ᵣ a)) := by
     have hid : c *ᵣ (c -ᵣ (𝟛 *ᵣ a)) = ((c -ᵣ a) *ᵣ (c -ᵣ a)) -ᵣ ((a *ᵣ a) +ᵣ (a *ᵣ c)) := by
-      rw [sub_mul_sub, mul_sub, three_mul]
-      unfold rsub
-      rw [CommRingLike.left_distrib, CommRingLike.left_distrib, neg_add, neg_add, neg_add]
+      simp only [sub_mul_sub, mul_sub, three_mul, rsub, CommRingLike.left_distrib, neg_add, neg_neg]
       have p1 : a *ᵣ c = c *ᵣ a := CommRingLike.mul_comm a c
       rw [p1]
       have hc2 :
-          (((c *ᵣ c) +ᵣ (a *ᵣ a)) +ᵣ ((-ᵣ((c *ᵣ a) +ᵣ (c *ᵣ a))) +ᵣ ((-ᵣ(a *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a)))))
+          (((c *ᵣ c) +ᵣ (a *ᵣ a)) +ᵣ ((-ᵣ(c *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a)))) +ᵣ ((-ᵣ(a *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a)))
           = ((c *ᵣ c) +ᵣ (((-ᵣ(c *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a))) +ᵣ (-ᵣ(c *ᵣ a))))
-            +ᵣ ((a *ᵣ a) +ᵣ (-ᵣ(a *ᵣ a))) := by
-        rw [neg_add]; ac_rfl
-      have hre : (((c *ᵣ c) +ᵣ (a *ᵣ a)) +ᵣ (-ᵣ((c *ᵣ a) +ᵣ (c *ᵣ a)))) +ᵣ ((-ᵣ(a *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a)))
-               = (((c *ᵣ c) +ᵣ (a *ᵣ a)) +ᵣ ((-ᵣ((c *ᵣ a) +ᵣ (c *ᵣ a))) +ᵣ ((-ᵣ(a *ᵣ a)) +ᵣ (-ᵣ(c *ᵣ a))))) := by ac_rfl
-      rw [hre, hc2, add_right_neg, add_zero]
-      ac_rfl
+            +ᵣ ((a *ᵣ a) +ᵣ (-ᵣ(a *ᵣ a))) := by ac_rfl
+      rw [hc2, add_right_neg, add_zero]
     rw [hid]
     exact sub_nonneg_of_le hdiv4
   apply le_of_sub_nonneg
@@ -799,10 +787,8 @@ theorem golden_ratio_lt_three {phi : R} (hphi : 𝟘 <ᵣ phi) (heq : phi *ᵣ p
     phi <ᵣ 𝟛 := by
   have h1 : 𝟘 <ᵣ (phi +ᵣ 𝟙) *ᵣ (𝟚 -ᵣ phi) := by
     have hid : (phi +ᵣ 𝟙) *ᵣ (𝟚 -ᵣ phi) = 𝟙 := by
-      unfold rsub twoR
-      rw [right_distrib, CommRingLike.left_distrib, CommRingLike.left_distrib,
-          CommRingLike.one_mul, mul_neg, CommRingLike.left_distrib, mul_one]
-      rw [heq, neg_add]
+      simp only [rsub, twoR, right_distrib, CommRingLike.left_distrib,
+                 CommRingLike.one_mul, mul_one, mul_neg, neg_add, heq]
       have hre :
           (((phi +ᵣ phi) +ᵣ ((-ᵣphi) +ᵣ (-ᵣ𝟙))) +ᵣ ((𝟙 +ᵣ 𝟙) +ᵣ (-ᵣphi)))
           = 𝟙 +ᵣ (((phi +ᵣ (-ᵣphi)) +ᵣ (phi +ᵣ (-ᵣphi))) +ᵣ (𝟙 +ᵣ (-ᵣ𝟙))) := by ac_rfl
@@ -978,6 +964,9 @@ theorem beatty_gap_balance (k N i r : Nat) (hk : 0 < k) :
       (Nat.div_lt_iff_lt_mul hk).mpr (by omega)
     omega
   rw [hdiv_sum]
+  generalize (i * N) / k = q1
+  generalize (r * N) / k = q2
+  generalize ((i * N) % k + (r * N) % k) / k = c at hcarry_le ⊢
   omega
 
 /-- Exact lexicographic descent of `(num_arcs, min_arc_len)` in Step 9 of Theorem 2. -/
